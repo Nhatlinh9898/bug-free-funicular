@@ -1,0 +1,202 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "Kubernetes Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Cluster Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "k8s_cluster_cpu_usage",
+          "format": "time_series",
+          "legendFormat": "CPU Usage",
+          "refId": "A"
+        },
+        {
+          "expr": "k8s_cluster_memory_usage",
+          "format": "time_series",
+          "legendFormat": "Memory Usage",
+          "refId": "B"
+        },
+        {
+          "expr": "k8s_cluster_node_count",
+          "format": "time_series",
+          "legendFormat": "Node Count",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Pod Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "k8s_pod_cpu_usage",
+          "format": "time_series",
+          "legendFormat": "{{pod}} CPU",
+          "refId": "A"
+        },
+        {
+          "expr": "k8s_pod_memory_usage",
+          "format": "time_series",
+          "legendFormat": "{{pod}} Memory",
+          "refId": "B"
+        },
+        {
+          "expr": "k8s_pod_restart_count",
+          "format": "time_series",
+          "legendFormat": "{{pod}} Restarts",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Container Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "k8s_container_cpu_usage",
+          "format": "time_series",
+          "legendFormat": "{{container}} CPU",
+          "refId": "A"
+        },
+        {
+          "expr": "k8s_container_memory_usage",
+          "format": "time_series",
+          "legendFormat": "{{container}} Memory",
+          "refId": "B"
+        },
+        {
+          "expr": "k8s_container_network_usage",
+          "format": "time_series",
+          "legendFormat": "{{container}} Network",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Node Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "k8s_node_cpu_usage",
+          "format": "time_series",
+          "legendFormat": "{{node}} CPU",
+          "refId": "A"
+        },
+        {
+          "expr": "k8s_node_memory_usage",
+          "format": "time_series",
+          "legendFormat": "{{node}} Memory",
+          "refId": "B"
+        },
+        {
+          "expr": "k8s_node_disk_usage",
+          "format": "time_series",
+          "legendFormat": "{{node}} Disk",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Cluster Health",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "k8s_cluster_health_score",
+          "format": "time_series",
+          "legendFormat": "Health Score",
+          "refId": "A"
+        },
+        {
+          "expr": "k8s_cluster_events",
+          "format": "time_series",
+          "legendFormat": "{{type}} Events",
+          "refId": "B"
+        },
+        {
+          "expr": "k8s_cluster_resource_requests",
+          "format": "time_series",
+          "legendFormat": "{{resource}} Requests",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "kubernetes",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Kubernetes Performance Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

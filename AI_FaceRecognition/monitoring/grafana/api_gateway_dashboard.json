@@ -1,0 +1,202 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "API Gateway Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Request Processing",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "gateway_request_rate",
+          "format": "time_series",
+          "legendFormat": "Total Requests",
+          "refId": "A"
+        },
+        {
+          "expr": "gateway_request_latency",
+          "format": "time_series",
+          "legendFormat": "Latency",
+          "refId": "B"
+        },
+        {
+          "expr": "gateway_request_errors",
+          "format": "time_series",
+          "legendFormat": "Errors",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Rate Limiting",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "gateway_rate_limit_hits",
+          "format": "time_series",
+          "legendFormat": "Rate Limit Hits",
+          "refId": "A"
+        },
+        {
+          "expr": "gateway_rate_limit_remaining",
+          "format": "time_series",
+          "legendFormat": "Remaining Quota",
+          "refId": "B"
+        },
+        {
+          "expr": "gateway_rate_limit_reset_time",
+          "format": "time_series",
+          "legendFormat": "Reset Time",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Circuit Breaker",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "gateway_circuit_breaker_state",
+          "format": "time_series",
+          "legendFormat": "{{service}} State",
+          "refId": "A"
+        },
+        {
+          "expr": "gateway_circuit_breaker_failures",
+          "format": "time_series",
+          "legendFormat": "Failures {{service}}",
+          "refId": "B"
+        },
+        {
+          "expr": "gateway_circuit_breaker_successes",
+          "format": "time_series",
+          "legendFormat": "Successes {{service}}",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Service Routing",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "gateway_route_requests",
+          "format": "time_series",
+          "legendFormat": "{{route}} Requests",
+          "refId": "A"
+        },
+        {
+          "expr": "gateway_route_latency",
+          "format": "time_series",
+          "legendFormat": "{{route}} Latency",
+          "refId": "B"
+        },
+        {
+          "expr": "gateway_route_errors",
+          "format": "time_series",
+          "legendFormat": "{{route}} Errors",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Security Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "gateway_auth_success",
+          "format": "time_series",
+          "legendFormat": "Auth Success",
+          "refId": "A"
+        },
+        {
+          "expr": "gateway_auth_failures",
+          "format": "time_series",
+          "legendFormat": "Auth Failures",
+          "refId": "B"
+        },
+        {
+          "expr": "gateway_security_events",
+          "format": "time_series",
+          "legendFormat": "{{type}} Events",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "api_gateway",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "API Gateway Performance Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

@@ -1,0 +1,202 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "System Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "CPU Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "system_cpu_usage",
+          "format": "time_series",
+          "legendFormat": "Usage",
+          "refId": "A"
+        },
+        {
+          "expr": "system_cpu_load",
+          "format": "time_series",
+          "legendFormat": "Load",
+          "refId": "B"
+        },
+        {
+          "expr": "system_cpu_context_switches",
+          "format": "time_series",
+          "legendFormat": "Context Switches",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Memory Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "system_memory_usage",
+          "format": "time_series",
+          "legendFormat": "Usage",
+          "refId": "A"
+        },
+        {
+          "expr": "system_memory_swap",
+          "format": "time_series",
+          "legendFormat": "Swap Usage",
+          "refId": "B"
+        },
+        {
+          "expr": "system_memory_page_faults",
+          "format": "time_series",
+          "legendFormat": "Page Faults",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Disk Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "system_disk_usage",
+          "format": "time_series",
+          "legendFormat": "Usage",
+          "refId": "A"
+        },
+        {
+          "expr": "system_disk_io_operations",
+          "format": "time_series",
+          "legendFormat": "IO Operations",
+          "refId": "B"
+        },
+        {
+          "expr": "system_disk_io_latency",
+          "format": "time_series",
+          "legendFormat": "IO Latency",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Network Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "system_network_bandwidth",
+          "format": "time_series",
+          "legendFormat": "Bandwidth",
+          "refId": "A"
+        },
+        {
+          "expr": "system_network_latency",
+          "format": "time_series",
+          "legendFormat": "Latency",
+          "refId": "B"
+        },
+        {
+          "expr": "system_network_errors",
+          "format": "time_series",
+          "legendFormat": "Errors",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "System Health",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "system_health_score",
+          "format": "time_series",
+          "legendFormat": "Health Score",
+          "refId": "A"
+        },
+        {
+          "expr": "system_resource_limits",
+          "format": "time_series",
+          "legendFormat": "{{resource}} Limit",
+          "refId": "B"
+        },
+        {
+          "expr": "system_events",
+          "format": "time_series",
+          "legendFormat": "{{event}}",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "system",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "System Performance Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

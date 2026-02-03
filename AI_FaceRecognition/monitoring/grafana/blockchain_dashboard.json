@@ -1,0 +1,202 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "Blockchain Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Network Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "blockchain_node_count",
+          "format": "time_series",
+          "legendFormat": "Node Count",
+          "refId": "A"
+        },
+        {
+          "expr": "blockchain_network_latency",
+          "format": "time_series",
+          "legendFormat": "Latency",
+          "refId": "B"
+        },
+        {
+          "expr": "blockchain_network_throughput",
+          "format": "time_series",
+          "legendFormat": "Throughput",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Transaction Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "blockchain_transaction_rate",
+          "format": "time_series",
+          "legendFormat": "Transaction Rate",
+          "refId": "A"
+        },
+        {
+          "expr": "blockchain_transaction_latency",
+          "format": "time_series",
+          "legendFormat": "Transaction Latency",
+          "refId": "B"
+        },
+        {
+          "expr": "blockchain_transaction_success_rate",
+          "format": "time_series",
+          "legendFormat": "Success Rate",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Smart Contract Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "blockchain_contract_calls",
+          "format": "time_series",
+          "legendFormat": "Contract Calls",
+          "refId": "A"
+        },
+        {
+          "expr": "blockchain_gas_usage",
+          "format": "time_series",
+          "legendFormat": "Gas Usage",
+          "refId": "B"
+        },
+        {
+          "expr": "blockchain_contract_errors",
+          "format": "time_series",
+          "legendFormat": "Contract Errors",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Resource Usage",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "blockchain_storage_usage",
+          "format": "time_series",
+          "legendFormat": "Storage Usage",
+          "refId": "A"
+        },
+        {
+          "expr": "blockchain_cpu_usage",
+          "format": "time_series",
+          "legendFormat": "CPU Usage",
+          "refId": "B"
+        },
+        {
+          "expr": "blockchain_memory_usage",
+          "format": "time_series",
+          "legendFormat": "Memory Usage",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Blockchain Health",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "blockchain_health_score",
+          "format": "time_series",
+          "legendFormat": "Health Score",
+          "refId": "A"
+        },
+        {
+          "expr": "blockchain_security_events",
+          "format": "time_series",
+          "legendFormat": "{{event}} Events",
+          "refId": "B"
+        },
+        {
+          "expr": "blockchain_consensus_status",
+          "format": "time_series",
+          "legendFormat": "{{status}}",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "blockchain",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Blockchain Performance Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

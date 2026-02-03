@@ -1,0 +1,202 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "Database Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Query Performance",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "db_query_latency",
+          "format": "time_series",
+          "legendFormat": "{{query_type}}",
+          "refId": "A"
+        },
+        {
+          "expr": "db_query_rate",
+          "format": "time_series",
+          "legendFormat": "Query Rate",
+          "refId": "B"
+        },
+        {
+          "expr": "db_query_errors",
+          "format": "time_series",
+          "legendFormat": "Query Errors",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Connection Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "db_active_connections",
+          "format": "time_series",
+          "legendFormat": "Active",
+          "refId": "A"
+        },
+        {
+          "expr": "db_idle_connections",
+          "format": "time_series",
+          "legendFormat": "Idle",
+          "refId": "B"
+        },
+        {
+          "expr": "db_connection_pool_size",
+          "format": "time_series",
+          "legendFormat": "Pool Size",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Storage Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "db_storage_usage",
+          "format": "time_series",
+          "legendFormat": "Total Usage",
+          "refId": "A"
+        },
+        {
+          "expr": "db_storage_growth_rate",
+          "format": "time_series",
+          "legendFormat": "Growth Rate",
+          "refId": "B"
+        },
+        {
+          "expr": "db_storage_by_table",
+          "format": "time_series",
+          "legendFormat": "{{table}}",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Index Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "db_index_usage",
+          "format": "time_series",
+          "legendFormat": "Index Usage",
+          "refId": "A"
+        },
+        {
+          "expr": "db_index_hit_rate",
+          "format": "time_series",
+          "legendFormat": "Hit Rate",
+          "refId": "B"
+        },
+        {
+          "expr": "db_index_size",
+          "format": "time_series",
+          "legendFormat": "{{index}}",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Replication Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "db_replication_lag",
+          "format": "time_series",
+          "legendFormat": "Replication Lag",
+          "refId": "A"
+        },
+        {
+          "expr": "db_replication_status",
+          "format": "time_series",
+          "legendFormat": "{{status}}",
+          "refId": "B"
+        },
+        {
+          "expr": "db_replication_bytes",
+          "format": "time_series",
+          "legendFormat": "Replication Bytes",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "database",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Database Performance Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

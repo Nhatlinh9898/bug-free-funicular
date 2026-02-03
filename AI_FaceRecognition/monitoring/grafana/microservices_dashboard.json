@@ -1,0 +1,202 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "Microservices Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Service Health",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "microservices_health_status",
+          "format": "time_series",
+          "legendFormat": "{{service}} Status",
+          "refId": "A"
+        },
+        {
+          "expr": "microservices_health_score",
+          "format": "time_series",
+          "legendFormat": "{{service}} Score",
+          "refId": "B"
+        },
+        {
+          "expr": "microservices_health_events",
+          "format": "time_series",
+          "legendFormat": "{{service}} Events",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Service Communication",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "microservices_request_rate",
+          "format": "time_series",
+          "legendFormat": "{{service}} Requests",
+          "refId": "A"
+        },
+        {
+          "expr": "microservices_response_time",
+          "format": "time_series",
+          "legendFormat": "{{service}} Response Time",
+          "refId": "B"
+        },
+        {
+          "expr": "microservices_errors",
+          "format": "time_series",
+          "legendFormat": "{{service}} Errors",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Resource Usage",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "microservices_cpu_usage",
+          "format": "time_series",
+          "legendFormat": "{{service}} CPU",
+          "refId": "A"
+        },
+        {
+          "expr": "microservices_memory_usage",
+          "format": "time_series",
+          "legendFormat": "{{service}} Memory",
+          "refId": "B"
+        },
+        {
+          "expr": "microservices_network_usage",
+          "format": "time_series",
+          "legendFormat": "{{service}} Network",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Service Dependencies",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "microservices_dependency_calls",
+          "format": "time_series",
+          "legendFormat": "{{service}}->{{dependency}} Calls",
+          "refId": "A"
+        },
+        {
+          "expr": "microservices_dependency_latency",
+          "format": "time_series",
+          "legendFormat": "{{service}}->{{dependency}} Latency",
+          "refId": "B"
+        },
+        {
+          "expr": "microservices_dependency_errors",
+          "format": "time_series",
+          "legendFormat": "{{service}}->{{dependency}} Errors",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Service Performance",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "microservices_performance_score",
+          "format": "time_series",
+          "legendFormat": "{{service}} Performance",
+          "refId": "A"
+        },
+        {
+          "expr": "microservices_throughput",
+          "format": "time_series",
+          "legendFormat": "{{service}} Throughput",
+          "refId": "B"
+        },
+        {
+          "expr": "microservices_service_level",
+          "format": "time_series",
+          "legendFormat": "{{service}} SLA",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "microservices",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Microservices Performance Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

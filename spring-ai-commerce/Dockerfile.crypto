@@ -1,0 +1,34 @@
+FROM openjdk:17-jdk-slim
+
+# Set working directory
+WORKDIR /app
+
+# Copy project files
+COPY pom.xml .
+COPY src ./src
+COPY scripts ./scripts
+
+# Install dependencies
+RUN apt-get update && apt-get install -y \
+    maven \
+    git \
+    curl \
+    && rm -rf /var/lib/apt/lists/*
+
+# Build project
+RUN mvn clean package -DskipTests
+
+# Expose ports
+EXPOSE 8084
+
+# Set environment variables
+ENV SPRING_PROFILES_ACTIVE=crypto
+ENV CRYPTO_API_KEY=demo_key
+ENV EXCHANGE_URL=http://localhost:8085
+
+# Add startup script
+COPY scripts/start_crypto.sh /start.sh
+RUN chmod +x /start.sh
+
+# Start application
+CMD ["/start.sh"]

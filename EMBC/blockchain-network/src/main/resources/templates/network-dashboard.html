@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Blockchain Network Dashboard</title>
+    
+    <!-- CSS Libraries -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/vis-network@9.0.4/dist/vis-network.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.css">
+    
+    <!-- Custom CSS -->
+    <style>
+        .dashboard-container {
+            display: grid;
+            grid-template-columns: 1fr 3fr 1fr;
+            gap: 20px;
+            padding: 20px;
+        }
+        
+        #network-map {
+            height: 800px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 10px;
+        }
+        
+        .metrics-card {
+            height: 200px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .analytics-card {
+            height: 400px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .alert-card {
+            height: 300px;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 15px;
+        }
+        
+        .node-details-modal {
+            max-width: 800px;
+        }
+        
+        .connection-details-modal {
+            max-width: 600px;
+        }
+        
+        .alert-settings-modal {
+            max-width: 500px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container-fluid">
+        <div class="row">
+            <div class="col-12">
+                <h1 class="text-center mb-4">Blockchain Network Dashboard</h1>
+            </div>
+        </div>
+        
+        <div class="dashboard-container">
+            <!-- Network Map -->
+            <div class="col-4">
+                <div id="network-map"></div>
+            </div>
+            
+            <!-- Metrics and Analytics -->
+            <div class="col-4">
+                <!-- Metrics Cards -->
+                <div class="row">
+                    <div class="col-4">
+                        <div class="metrics-card" id="health-metrics">
+                            <h5>Network Health</h5>
+                            <div id="health-metrics-content"></div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="metrics-card" id="performance-metrics">
+                            <h5>Performance</h5>
+                            <div id="performance-metrics-content"></div>
+                        </div>
+                    </div>
+                    <div class="col-4">
+                        <div class="metrics-card" id="security-metrics">
+                            <h5>Security</h5>
+                            <div id="security-metrics-content"></div>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Analytics Charts -->
+                <div class="row mt-4">
+                    <div class="col-12">
+                        <div class="analytics-card" id="behavior-chart">
+                            <h5>Behavior Analysis</h5>
+                            <canvas id="behavior-chart-canvas"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="analytics-card" id="anomaly-chart">
+                            <h5>Anomaly Detection</h5>
+                            <canvas id="anomaly-chart-canvas"></canvas>
+                        </div>
+                    </div>
+                    <div class="col-6">
+                        <div class="analytics-card" id="pattern-chart">
+                            <h5>Pattern Recognition</h5>
+                            <canvas id="pattern-chart-canvas"></canvas>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Alerts -->
+            <div class="col-4">
+                <div class="alert-card" id="alerts">
+                    <h5>Network Alerts</h5>
+                    <div id="active-alerts"></div>
+                    <div id="alert-history"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/vis-network@9.0.4/dist/vis-network.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@3.7.0/dist/chart.min.js"></script>
+    
+    <!-- Custom JavaScript -->
+    <script src="js/dashboard.js"></script>
+    
+    <!-- Initialize Dashboard -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            NetworkDashboard.init();
+        });
+    </script>
+</body>
+</html>

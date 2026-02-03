@@ -1,0 +1,204 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "Training Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Training Progress",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "ai_training_epochs",
+          "format": "time_series",
+          "legendFormat": "Epochs",
+          "refId": "A"
+        },
+        {
+          "expr": "ai_training_steps",
+          "format": "time_series",
+          "legendFormat": "Steps",
+          "refId": "B"
+        },
+        {
+          "expr": "ai_training_progress",
+          "format": "time_series",
+          "legendFormat": "Progress",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Performance Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "ai_training_loss",
+          "format": "time_series",
+          "legendFormat": "Loss",
+          "refId": "A"
+        },
+        {
+          "expr": "ai_training_accuracy",
+          "format": "time_series",
+          "legendFormat": "Accuracy",
+          "refId": "B"
+        },
+        {
+          "expr": "ai_training_f1_score",
+          "format": "time_series",
+          "legendFormat": "F1 Score",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Resource Usage",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "ai_training_gpu_usage",
+          "format": "time_series",
+          "legendFormat": "GPU Usage",
+          "refId": "A"
+        },
+        {
+          "expr": "ai_training_memory_usage",
+          "format": "time_series",
+          "legendFormat": "Memory Usage",
+          "refId": "B"
+        },
+        {
+          "expr": "ai_training_cpu_usage",
+          "format": "time_series",
+          "legendFormat": "CPU Usage",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Data Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "ai_training_data_processed",
+          "format": "time_series",
+          "legendFormat": "Data Processed",
+          "refId": "A"
+        },
+        {
+          "expr": "ai_training_data_throughput",
+          "format": "time_series",
+          "legendFormat": "Throughput",
+          "refId": "B"
+        },
+        {
+          "expr": "ai_training_data_quality",
+          "format": "time_series",
+          "legendFormat": "Quality Score",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Training Health",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "ai_training_health_score",
+          "format": "time_series",
+          "legendFormat": "Health Score",
+          "refId": "A"
+        },
+        {
+          "expr": "ai_training_errors",
+          "format": "time_series",
+          "legendFormat": "Errors",
+          "refId": "B"
+        },
+        {
+          "expr": "ai_training_events",
+          "format": "time_series",
+          "legendFormat": "{{event}}",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "ai",
+    "ml",
+    "training",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "AI Training Performance Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

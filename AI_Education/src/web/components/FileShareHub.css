@@ -1,0 +1,176 @@
+.file-share-hub {
+  width: 100%;
+  padding: 1.5rem;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.share-hub-header {
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.share-hub-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.share-hub-content {
+  display: flex;
+  gap: 2rem;
+}
+
+.file-list {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  padding: 0.75rem;
+  border: 1px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.file-item:hover {
+  background-color: var(--card-background);
+  border-color: var(--border-color);
+}
+
+.file-item.selected {
+  background-color: var(--primary-color);
+  color: white;
+}
+
+.file-icon {
+  width: 2rem;
+  height: 2rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.5rem;
+  margin-right: 1rem;
+}
+
+.file-info {
+  flex: 1;
+}
+
+.file-name {
+  font-weight: 500;
+  margin-bottom: 0.25rem;
+}
+
+.file-collaborators {
+  font-size: 0.875rem;
+  color: var(--secondary-color);
+}
+
+.share-hub-actions {
+  width: 300px;
+}
+
+.share-group {
+  margin-bottom: 1.5rem;
+}
+
+.share-group button {
+  width: 100%;
+  padding: 0.75rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.share-group button:hover {
+  background-color: #2980b9;
+}
+
+.share-group button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}
+
+.share-link {
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: var(--card-background);
+  border-radius: 4px;
+}
+
+.share-link input {
+  width: 100%;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+  margin-bottom: 0.5rem;
+}
+
+.collaborate-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.collaborators-list {
+  background-color: var(--card-background);
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+.collaborators-list h4 {
+  margin: 0 0 0.5rem 0;
+  color: var(--primary-color);
+}
+
+.collaborator-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.collaborator-item:last-child {
+  border-bottom: none;
+}
+
+.collaborate-input {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.collaborate-input input {
+  flex: 1;
+  padding: 0.5rem;
+  border: 1px solid var(--border-color);
+  border-radius: 4px;
+}
+
+.collaborate-input button {
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+}
+
+.collaborate-input button:hover {
+  background-color: #2980b9;
+}
+
+.collaborate-input button:disabled {
+  background-color: #bdc3c7;
+  cursor: not-allowed;
+}

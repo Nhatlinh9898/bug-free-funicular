@@ -1,0 +1,40 @@
+# Development dependencies for EMBC Gemma
+
+# Testing
+pytest>=7.0.0
+pytest-cov>=4.0.0
+pytest-xdist>=3.0.0  # Parallel test execution
+pytest-mock>=3.0.0
+
+# Linting & Formatting
+black>=23.0.0
+isort>=5.12.0
+flake8>=6.0.0
+mypy>=1.0.0
+flake8-docstrings>=1.7.0
+flake8-black>=0.3.6
+flake8-isort>=6.0.0
+
+# Documentation
+sphinx>=6.0.0
+sphinx-rtd-theme>=1.2.0
+myst-parser>=1.0.0
+sphinx-autodoc-typehints>=1.22.0
+
+# Development tools
+pre-commit>=3.0.0
+ipython>=8.0.0
+jupyter>=1.0.0
+
+# Build & Distribution
+build>=0.10.0
+twine>=4.0.0
+wheel>=0.40.0
+
+# For Windows development
+# pywin32>=300; sys_platform == 'win32'
+
+
+# For development on GPU machines
+# jax[cuda12_pip]>=0.4.13; sys_platform == 'linux' and platform_machine == 'x86_64'
+# jax[cuda11_pip]>=0.4.13; sys_platform == 'linux' and platform_machine == 'x86_64'

@@ -1,0 +1,109 @@
+.deployment-page {
+  padding: 2rem;
+}
+
+.deployment-form {
+  max-width: 600px;
+  margin: 0 auto 2rem auto;
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.form-group {
+  margin-bottom: 1.5rem;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  color: var(--secondary-color);
+}
+
+select {
+  width: 100%;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+  font-size: 1rem;
+}
+
+.button {
+  width: 100%;
+  padding: 0.75rem;
+}
+
+.button.disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.deployment-status {
+  background: white;
+  padding: 2rem;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.status-indicator {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.status-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.status-dot.idle {
+  background: #ddd;
+}
+
+.status-dot.deploying {
+  background: #f1c40f;
+}
+
+.status-dot.success {
+  background: #2ecc71;
+}
+
+.status-dot.error {
+  background: #e74c3c;
+}
+
+.deployment-logs {
+  margin-top: 1.5rem;
+}
+
+.logs-container {
+  background: #f8f9fa;
+  padding: 1rem;
+  border-radius: 4px;
+  height: 200px;
+  overflow-y: auto;
+}
+
+.log-item {
+  margin-bottom: 0.5rem;
+  color: #666;
+}
+
+@media (max-width: 768px) {
+  .deployment-form {
+    padding: 1rem;
+  }
+  
+  .status-indicator {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  
+  .status-dot {
+    margin-bottom: 0.5rem;
+  }
+}

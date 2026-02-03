@@ -1,0 +1,202 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "Cache Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Cache Performance",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "cache_hit_rate",
+          "format": "time_series",
+          "legendFormat": "{{cache}} Hit Rate",
+          "refId": "A"
+        },
+        {
+          "expr": "cache_miss_rate",
+          "format": "time_series",
+          "legendFormat": "{{cache}} Miss Rate",
+          "refId": "B"
+        },
+        {
+          "expr": "cache_latency",
+          "format": "time_series",
+          "legendFormat": "{{cache}} Latency",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Cache Usage",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "cache_memory_usage",
+          "format": "time_series",
+          "legendFormat": "{{cache}} Memory Usage",
+          "refId": "A"
+        },
+        {
+          "expr": "cache_item_count",
+          "format": "time_series",
+          "legendFormat": "{{cache}} Item Count",
+          "refId": "B"
+        },
+        {
+          "expr": "cache_evictions",
+          "format": "time_series",
+          "legendFormat": "{{cache}} Evictions",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Cache Operations",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "cache_read_ops",
+          "format": "time_series",
+          "legendFormat": "{{cache}} Read Ops",
+          "refId": "A"
+        },
+        {
+          "expr": "cache_write_ops",
+          "format": "time_series",
+          "legendFormat": "{{cache}} Write Ops",
+          "refId": "B"
+        },
+        {
+          "expr": "cache_delete_ops",
+          "format": "time_series",
+          "legendFormat": "{{cache}} Delete Ops",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Cache Health",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "cache_health_score",
+          "format": "time_series",
+          "legendFormat": "Health Score",
+          "refId": "A"
+        },
+        {
+          "expr": "cache_errors",
+          "format": "time_series",
+          "legendFormat": "{{cache}} Errors",
+          "refId": "B"
+        },
+        {
+          "expr": "cache_restarts",
+          "format": "time_series",
+          "legendFormat": "{{cache}} Restarts",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Cache Efficiency",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "cache_efficiency_score",
+          "format": "time_series",
+          "legendFormat": "Efficiency Score",
+          "refId": "A"
+        },
+        {
+          "expr": "cache_resource_utilization",
+          "format": "time_series",
+          "legendFormat": "{{resource}} Utilization",
+          "refId": "B"
+        },
+        {
+          "expr": "cache_throughput",
+          "format": "time_series",
+          "legendFormat": "{{cache}} Throughput",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "cache",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Cache Performance Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

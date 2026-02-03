@@ -1,0 +1,102 @@
+groups:
+  - name: api_rules
+    rules:
+      # API Response Time
+      - alert: APIHighResponseTime
+        expr: api_response_time_seconds > 1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "API response time is high"
+          description: "API response time is above 1 second for more than 5 minutes"
+
+      # API Error Rate
+      - alert: APIHighErrorRate
+        expr: (sum(rate(api_errors_total[5m])) / sum(rate(api_requests_total[5m]))) > 0.1
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "API error rate is high"
+          description: "API error rate is above 10% for more than 5 minutes"
+
+      # API Request Rate
+      - alert: APIHighRequestRate
+        expr: sum(rate(api_requests_total[5m])) > 1000
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "API request rate is high"
+          description: "API is receiving more than 1000 requests per minute"
+
+      # API Memory Usage
+      - alert: APIMemoryUsageHigh
+        expr: process_resident_memory_bytes{service="api"} > 1024 * 1024 * 512
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "API memory usage is high"
+          description: "API is using more than 512MB of memory"
+
+      # API CPU Usage
+      - alert: APICPUUsageHigh
+        expr: (sum(rate(process_cpu_seconds_total{service="api"}[5m])) / count(node_cpu_seconds_total)) * 100 > 80
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "API CPU usage is high"
+          description: "API is using more than 80% CPU"
+
+      # API Connection Pool
+      - alert: APIDatabaseConnectionPoolHigh
+        expr: api_database_connections > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Database connection pool is high"
+          description: "API has more than 100 database connections open"
+
+      # API Queue Length
+      - alert: APIQueueLengthHigh
+        expr: api_queue_length > 100
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "API queue length is high"
+          description: "API has more than 100 items in queue"
+
+      # API Cache Hit Rate
+      - alert: APICacheHitRateLow
+        expr: (sum(rate(cache_hits_total[5m])) / sum(rate(cache_requests_total[5m]))) < 0.8
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Cache hit rate is low"
+          description: "Cache hit rate is below 80% for more than 5 minutes"
+
+      # API Blockchain Connection
+      - alert: APIBlockchainConnectionFailed
+        expr: api_blockchain_connection_status == 0
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Blockchain connection failed"
+          description: "API cannot connect to blockchain node"
+
+      # API Storage Usage
+      - alert: APIStorageUsageHigh
+        expr: api_storage_usage_bytes > 1024 * 1024 * 1024 * 10
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Storage usage is high"
+          description: "API storage usage is above 10GB"

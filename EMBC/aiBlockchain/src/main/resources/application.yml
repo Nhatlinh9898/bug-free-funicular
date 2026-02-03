@@ -1,0 +1,49 @@
+spring:
+  application:
+    name: ai-blockchain
+  profiles:
+    active: dev
+  jpa:
+    hibernate:
+      ddl-auto: update
+    show-sql: true
+    properties:
+      hibernate:
+        format_sql: true
+    database-platform: org.hibernate.dialect.H2Dialect
+  h2:
+    console:
+      enabled: true
+      path: /h2-console
+
+# Web3j configuration
+web3j:
+  client-address: http://localhost:8545  # Ganache default
+  admin-client: ${WEB3J_ADMIN_CLIENT:false}
+  http-timeout-seconds: 10
+  polling-interval: 1000
+  transaction:
+    polling-attempts-per-tx-hash: 40
+    polling-frequency: 1000
+
+# Contract configuration
+contract:
+  address: ${CONTRACT_ADDRESS:}
+  owner-address: ${CONTRACT_OWNER_ADDRESS:}
+  gas-price: 20000000000
+  gas-limit: 4500000
+
+# Server configuration
+server:
+  port: 8080
+  servlet:
+    context-path: /api
+
+# Logging
+logging:
+  level:
+    root: INFO
+    org.springframework: INFO
+    com.embc: DEBUG
+    org.hibernate.SQL: DEBUG
+    org.hibernate.type.descriptor.sql.BasicBinder: TRACE

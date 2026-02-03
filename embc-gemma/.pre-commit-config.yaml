@@ -1,0 +1,91 @@
+# Cấu hình pre-commit hooks cho dự án EMBC Gemma
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.5.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-added-large-files
+      - id: debug-statements
+      - id: requirements-txt-fixer
+
+  - repo: https://github.com/psf/black
+    rev: 23.12.1
+    hooks:
+      - id: black
+        language_version: python3.11
+        args: [--line-length=88]
+
+  - repo: https://github.com/pycqa/isort
+    rev: 5.13.2
+    hooks:
+      - id: isort
+        name: isort (python)
+        args: [--profile=black, --filter-files]
+        language_version: python3.11
+
+  - repo: https://github.com/pycqa/flake8
+    rev: 6.1.0
+    hooks:
+      - id: flake8
+        additional_dependencies: [flake8-black, flake8-isort, flake8-docstrings]
+        args: [
+          --max-line-length=88,
+          --extend-ignore=E203,  # Allow whitespace before ':' (conflicts with Black)
+          --per-file-ignores=__init__.py:F401  # Allow unused imports in __init__.py
+        ]
+
+  - repo: https://github.com/pre-commit/mirrors-mypy
+    rev: v1.7.1
+    hooks:
+      - id: mypy
+        additional_dependencies: [types-requests, types-python-dateutil]
+        args: [--strict, --ignore-missing-imports]
+        exclude: ^tests/  # Bỏ qua thư mục tests
+        language_version: python3.11
+
+  - repo: https://github.com/abravalheri/validate-pyproject
+    rev: v0.15
+    hooks:
+      - id: validate-pyproject
+        files: ^pyproject\.toml$
+
+  - repo: https://github.com/pre-commit/mirrors-prettier
+    rev: v3.1.0
+    hooks:
+      - id: prettier
+        types_or: [yaml, json, markdown, md]
+        args: [--prose-wrap=always, --print-width=88]
+        additional_dependencies:
+          - prettier@3.1.0
+          - prettier-plugin-toml@0.3.1
+          - @prettier/plugin-xml@3.3.0
+
+  - repo: local
+    hooks:
+      - id: requirements-txt
+        name: requirements.txt
+        entry: bash -c 'pip freeze > requirements.txt && git add requirements.txt'
+        language: system
+        files: ^requirements\.txt$
+        stages: [commit-msg]
+
+# Cấu hình mặc định
+default_language_version:
+  python: python3.11
+
+default_stages: [commit, push]
+
+# Bỏ qua các file nhất định
+exclude: |
+  (?x)^(
+    \.git/
+    |\.venv/
+    |__pycache__/
+    |\.mypy_cache/
+    |\.pytest_cache/
+    |\.tox/
+    |build/
+    |dist/
+  )

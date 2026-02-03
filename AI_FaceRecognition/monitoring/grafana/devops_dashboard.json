@@ -1,0 +1,202 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "DevOps Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "CI/CD Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "devops_build_success_rate",
+          "format": "time_series",
+          "legendFormat": "Build Success Rate",
+          "refId": "A"
+        },
+        {
+          "expr": "devops_build_duration",
+          "format": "time_series",
+          "legendFormat": "Build Duration",
+          "refId": "B"
+        },
+        {
+          "expr": "devops_deployment_frequency",
+          "format": "time_series",
+          "legendFormat": "Deployment Frequency",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Pipeline Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "devops_pipeline_success_rate",
+          "format": "time_series",
+          "legendFormat": "{{pipeline}} Success Rate",
+          "refId": "A"
+        },
+        {
+          "expr": "devops_pipeline_duration",
+          "format": "time_series",
+          "legendFormat": "{{pipeline}} Duration",
+          "refId": "B"
+        },
+        {
+          "expr": "devops_pipeline_failures",
+          "format": "time_series",
+          "legendFormat": "{{pipeline}} Failures",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Incident Response",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "devops_incident_response_time",
+          "format": "time_series",
+          "legendFormat": "Response Time",
+          "refId": "A"
+        },
+        {
+          "expr": "devops_incident_resolution_time",
+          "format": "time_series",
+          "legendFormat": "Resolution Time",
+          "refId": "B"
+        },
+        {
+          "expr": "devops_incident_frequency",
+          "format": "time_series",
+          "legendFormat": "Frequency",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Code Quality",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "devops_code_quality_score",
+          "format": "time_series",
+          "legendFormat": "Quality Score",
+          "refId": "A"
+        },
+        {
+          "expr": "devops_code_coverage",
+          "format": "time_series",
+          "legendFormat": "Code Coverage",
+          "refId": "B"
+        },
+        {
+          "expr": "devops_code_complexity",
+          "format": "time_series",
+          "legendFormat": "Code Complexity",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Team Performance",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "devops_team_velocity",
+          "format": "time_series",
+          "legendFormat": "Team Velocity",
+          "refId": "A"
+        },
+        {
+          "expr": "devops_team_cycle_time",
+          "format": "time_series",
+          "legendFormat": "Cycle Time",
+          "refId": "B"
+        },
+        {
+          "expr": "devops_team_throughput",
+          "format": "time_series",
+          "legendFormat": "Throughput",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "devops",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "DevOps Performance Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

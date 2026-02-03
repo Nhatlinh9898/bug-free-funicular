@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{contracts/base}">
+<head>
+    <title>Hợp Đồng Dịch Vụ</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <div class="contract-header text-center">
+            <h1 class="contract-title">HỢP ĐỒNG CUNG ỨNG DỊCH VỤ</h1>
+            <p class="mb-0">Số: <span th:text="${contract.contractNumber}">[Số hợp đồng]</span></p>
+            <p class="text-muted">(Áp dụng đối với hợp đồng cung ứng dịch vụ giữa các bên)</p>
+        </div>
+
+        <div class="contract-body">
+            <div class="mb-4">
+                <p class="mb-1">Căn cứ Bộ luật Dân sự số 91/2015/QH13 ngày 24 tháng 11 năm 2015;</p>
+                <p class="mb-1">Căn cứ Luật Thương mại số 36/2005/QH11 ngày 14 tháng 6 năm 2005;</p>
+                <p class="mb-1">Căn cứ nhu cầu và khả năng của hai bên,</p>
+                <p class="mb-1">Hôm nay, ngày <span th:text="${#temporals.format(contract.signingDate, 'dd')}">[ngày]</span> tháng <span th:text="${#temporals.format(contract.signingDate, 'MM')}">[tháng]</span> năm <span th:text="${#temporals.format(contract.signingDate, 'yyyy')}">[năm]</span>,</p>
+                <p class="mb-1">Tại địa chỉ: <span th:text="${contract.signingPlace}">[Địa điểm ký kết]</span></p>
+            </div>
+
+            <div class="text-center mb-4">
+                <h4>CHÚNG TÔI GỒM</h4>
+            </div>
+
+            <div class="mb-4">
+                <h5>BÊN A (BÊN ĐẶT DỊCH VỤ): <span th:text="${customer.name}">[TÊN CÔNG TY/KHÁCH HÀNG]</span></h5>
+                <p class="mb-1">Địa chỉ: <span th:text="${customer.address}">[Địa chỉ]</span></p>
+                <p class="mb-1">Mã số thuế: <span th:text="${customer.taxCode}">[Mã số thuế]</span></p>
+                <p class="mb-1">Điện thoại: <span th:text="${customer.phone}">[Số điện thoại]</span></p>
+                <p class="mb-1">Đại diện bởi: <span th:text="${customer.representative}">[Người đại diện]</span></p>
+                <p class="mb-1">Chức vụ: <span th:text="${customer.position}">[Chức vụ]</span></p>
+            </div>
+
+            <div class="mb-4">
+                <h5>BÊN B (BÊN CUNG CẤP DỊCH VỤ): <span th:text="${company.name}">[TÊN CÔNG TY CUNG CẤP DỊCH VỤ]</span></h5>
+                <p class="mb-1">Địa chỉ: <span th:text="${company.address}">[Địa chỉ]</span></p>
+                <p class="mb-1">Mã số thuế: <span th:text="${company.taxCode}">[Mã số thuế]</span></p>
+                <p class="mb-1">Điện thoại: <span th:text="${company.phone}">[Số điện thoại]</span></p>
+                <p class="mb-1">Đại diện bởi: <span th:text="${company.representative}">[Người đại diện]</span></p>
+                <p class="mb-1">Chức vụ: <span th:text="${company.position}">[Chức vụ]</span></p>
+            </div>
+
+            <div class="mb-4">
+                <p>Sau khi bàn bạc, thỏa thuận, hai bên cùng thống nhất ký kết Hợp đồng cung ứng dịch vụ với các điều khoản sau đây:</p>
+            </div>
+
+            <div class="mb-4">
+                <h5>ĐIỀU 1: NỘI DUNG CÔNG VIỆC</h5>
+                <p>1. Bên B cung cấp cho Bên A các dịch vụ sau:</p>
+                <div class="ms-4">
+                    <p th:each="service, iter : ${services}" th:text="${iter.index + 1}. ${service.name} - Số lượng: ${service.quantity} - Đơn giá: ${#numbers.formatDecimal(service.unitPrice, 0, 'COMMA', 0, 'POINT')} VNĐ">
+                        [Mô tả dịch vụ]
+                    </p>
+                </div>
+                <p>2. Chất lượng dịch vụ: Đảm bảo theo tiêu chuẩn đã thỏa thuận giữa hai bên.</p>
+            </div>
+
+            <div class="mb-4">
+                <h5>ĐIỀU 2: THỜI HẠN HỢP ĐỒNG</h5>
+                <p>1. Hợp đồng có hiệu lực từ ngày <span th:text="${#temporals.format(contract.effectiveDate, 'dd/MM/yyyy')}">[Ngày bắt đầu]</span> đến hết ngày <span th:text="${#temporals.format(contract.expirationDate, 'dd/MM/yyyy')}">[Ngày kết thúc]</span>.</p>
+                <p>2. Thời gian thực hiện: Từ ngày <span th:text="${#temporals.format(contract.startDate, 'dd/MM/yyyy')}">[Ngày bắt đầu]</span> đến ngày <span th:text="${#temporals.format(contract.endDate, 'dd/MM/yyyy')}">[Ngày kết thúc]</span>.</p>
+            </div>
+
+            <div class="mb-4">
+                <h5>ĐIỀU 3: GIÁ TRỊ HỢP ĐỒNG VÀ PHƯƠNG THỨC THANH TOÁN</h5>
+                <p>1. Tổng giá trị hợp đồng: <span class="fw-bold" th:text="${#numbers.formatDecimal(contract.totalAmount, 0, 'COMMA', 0, 'POINT')}">[Tổng tiền]</span> VNĐ (Bằng chữ: <span th:text="${contract.totalAmountInWords}">[Bằng chữ]</span>)</p>
+                <p>2. Phương thức thanh toán: <span th:text="${contract.paymentMethod}">[Phương thức thanh toán]</span></p>
+                <p>3. Tiến độ thanh toán:</p>
+                <div class="ms-4">
+                    <p th:each="payment, iter : ${payments}" th:text="${iter.index + 1}. ${payment.name}: ${#numbers.formatDecimal(payment.amount, 0, 'COMMA', 0, 'POINT')} VNĐ (${payment.percentage}%) - Hạn thanh toán: ${#temporals.format(payment.dueDate, 'dd/MM/yyyy')}">
+                        [Chi tiết thanh toán]
+                    </p>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <h5>ĐIỀU 4: QUYỀN VÀ NGHĨA VỤ CỦA CÁC BÊN</h5>
+                <h6>4.1. Quyền và nghĩa vụ của Bên A:</h6>
+                <div class="ms-4">
+                    <p>- Cung cấp đầy đủ thông tin, tài liệu cần thiết cho việc thực hiện hợp đồng.</p>
+                    <p>- Thanh toán đầy đủ và đúng hạn theo thỏa thuận.</p>
+                    <p>- Cử người phối hợp với Bên B trong quá trình thực hiện hợp đồng.</p>
+                </div>
+                
+                <h6>4.2. Quyền và nghĩa vụ của Bên B:</h6>
+                <div class="ms-4">
+                    <p>- Cung cấp dịch vụ đúng chất lượng, tiến độ đã thỏa thuận.</p>
+                    <p>- Bảo mật thông tin của Bên A theo quy định của pháp luật.</p>
+                    <p>- Chịu trách nhiệm về nhân sự và trang thiết bị phục vụ việc cung cấp dịch vụ.</p>
+                </div>
+            </div>
+
+            <div class="mb-4">
+                <h5>ĐIỀU 5: ĐIỀU KHOẢN CHUNG</h5>
+                <p>1. Hợp đồng này có hiệu lực kể từ ngày ký và chỉ chấm dứt khi các bên đã hoàn thành nghĩa vụ của mình.</p>
+                <p>2. Mọi sửa đổi, bổ sung hợp đồng phải được lập thành văn bản và có chữ ký của đại diện có thẩm quyền của các bên.</p>
+                <p>3. Trường hợp có tranh chấp, các bên cùng thương lượng giải quyết. Nếu không thương lượng được, vụ việc sẽ được đưa ra Tòa án có thẩm quyền giải quyết.</p>
+            </div>
+
+            <div class="signature-block">
+                <div class="row">
+                    <div class="col-md-6 text-center">
+                        <p class="fw-bold">ĐẠI DIỆN BÊN A</p>
+                        <p class="fst-italic">(Ký, ghi rõ họ tên và đóng dấu)</p>
+                        <div class="signature-space" style="height: 100px;"></div>
+                        <p class="fw-bold" th:text="${customer.representative}">[Họ tên người đại diện]</p>
+                    </div>
+                    <div class="col-md-6 text-center">
+                        <p class="fw-bold">ĐẠI DIỆN BÊN B</p>
+                        <p class="fst-italic">(Ký, ghi rõ họ tên và đóng dấu)</p>
+                        <div class="signature-space" style="height: 100px;"></div>
+                        <p class="fw-bold" th:text="${company.representative}">[Họ tên người đại diện]</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div layout:fragment="scripts">
+        <script>
+            // Add any specific JavaScript for service contract here
+            document.addEventListener('DOMContentLoaded', function() {
+                console.log('Service contract template loaded');
+                
+                // Initialize any contract-specific functionality
+                if (typeof web3 !== 'undefined') {
+                    // Connect to smart contract if needed
+                    console.log('Web3 is connected');
+                    
+                    // Example: Listen for contract events
+                    // const contract = new web3.eth.Contract(abi, contractAddress);
+                    // contract.events.PaymentReceived({}, (error, event) => {
+                    //     console.log('Payment received:', event);
+                    // });
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>

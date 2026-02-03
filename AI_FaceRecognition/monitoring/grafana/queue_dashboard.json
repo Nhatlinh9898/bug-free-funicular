@@ -1,0 +1,202 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "Queue Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Queue Length",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "queue_length",
+          "format": "time_series",
+          "legendFormat": "{{queue}}",
+          "refId": "A"
+        },
+        {
+          "expr": "queue_max_length",
+          "format": "time_series",
+          "legendFormat": "Max Length",
+          "refId": "B"
+        },
+        {
+          "expr": "queue_oldest_message_age",
+          "format": "time_series",
+          "legendFormat": "Oldest Message",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Message Processing",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "queue_message_rate",
+          "format": "time_series",
+          "legendFormat": "Message Rate",
+          "refId": "A"
+        },
+        {
+          "expr": "queue_processing_time",
+          "format": "time_series",
+          "legendFormat": "Processing Time",
+          "refId": "B"
+        },
+        {
+          "expr": "queue_message_errors",
+          "format": "time_series",
+          "legendFormat": "Errors",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Consumer Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "queue_consumer_count",
+          "format": "time_series",
+          "legendFormat": "Consumers",
+          "refId": "A"
+        },
+        {
+          "expr": "queue_consumer_rate",
+          "format": "time_series",
+          "legendFormat": "Consumer Rate",
+          "refId": "B"
+        },
+        {
+          "expr": "queue_consumer_latency",
+          "format": "time_series",
+          "legendFormat": "Consumer Latency",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Queue Health",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "queue_health_score",
+          "format": "time_series",
+          "legendFormat": "Health Score",
+          "refId": "A"
+        },
+        {
+          "expr": "queue_dead_letter_count",
+          "format": "time_series",
+          "legendFormat": "Dead Letters",
+          "refId": "B"
+        },
+        {
+          "expr": "queue_requeue_rate",
+          "format": "time_series",
+          "legendFormat": "Requeue Rate",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Queue Resource Usage",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "queue_memory_usage",
+          "format": "time_series",
+          "legendFormat": "Memory Usage",
+          "refId": "A"
+        },
+        {
+          "expr": "queue_disk_usage",
+          "format": "time_series",
+          "legendFormat": "Disk Usage",
+          "refId": "B"
+        },
+        {
+          "expr": "queue_cpu_usage",
+          "format": "time_series",
+          "legendFormat": "CPU Usage",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "queue",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Queue Performance Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

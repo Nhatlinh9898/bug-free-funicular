@@ -1,0 +1,203 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "ML Model Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Model Performance",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "ml_model_accuracy",
+          "format": "time_series",
+          "legendFormat": "{{model}} Accuracy",
+          "refId": "A"
+        },
+        {
+          "expr": "ml_model_precision",
+          "format": "time_series",
+          "legendFormat": "{{model}} Precision",
+          "refId": "B"
+        },
+        {
+          "expr": "ml_model_recall",
+          "format": "time_series",
+          "legendFormat": "{{model}} Recall",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Prediction Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "ml_prediction_latency",
+          "format": "time_series",
+          "legendFormat": "{{model}} Latency",
+          "refId": "A"
+        },
+        {
+          "expr": "ml_prediction_rate",
+          "format": "time_series",
+          "legendFormat": "{{model}} Rate",
+          "refId": "B"
+        },
+        {
+          "expr": "ml_prediction_errors",
+          "format": "time_series",
+          "legendFormat": "{{model}} Errors",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Model Health",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "ml_model_health_score",
+          "format": "time_series",
+          "legendFormat": "{{model}} Health",
+          "refId": "A"
+        },
+        {
+          "expr": "ml_model_drift_score",
+          "format": "time_series",
+          "legendFormat": "{{model}} Drift",
+          "refId": "B"
+        },
+        {
+          "expr": "ml_model_degradation",
+          "format": "time_series",
+          "legendFormat": "{{model}} Degradation",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Resource Usage",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "ml_model_memory_usage",
+          "format": "time_series",
+          "legendFormat": "{{model}} Memory",
+          "refId": "A"
+        },
+        {
+          "expr": "ml_model_cpu_usage",
+          "format": "time_series",
+          "legendFormat": "{{model}} CPU",
+          "refId": "B"
+        },
+        {
+          "expr": "ml_model_gpu_usage",
+          "format": "time_series",
+          "legendFormat": "{{model}} GPU",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Model Quality",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "ml_model_quality_score",
+          "format": "time_series",
+          "legendFormat": "{{model}} Quality",
+          "refId": "A"
+        },
+        {
+          "expr": "ml_model_confidence_score",
+          "format": "time_series",
+          "legendFormat": "{{model}} Confidence",
+          "refId": "B"
+        },
+        {
+          "expr": "ml_model_feature_importance",
+          "format": "time_series",
+          "legendFormat": "{{feature}} Importance",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "ml",
+    "model",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "ML Model Performance Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

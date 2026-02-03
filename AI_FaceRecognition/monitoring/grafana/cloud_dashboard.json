@@ -1,0 +1,202 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "Cloud Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Resource Usage",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "cloud_cpu_usage",
+          "format": "time_series",
+          "legendFormat": "CPU Usage",
+          "refId": "A"
+        },
+        {
+          "expr": "cloud_memory_usage",
+          "format": "time_series",
+          "legendFormat": "Memory Usage",
+          "refId": "B"
+        },
+        {
+          "expr": "cloud_storage_usage",
+          "format": "time_series",
+          "legendFormat": "Storage Usage",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Cost Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "cloud_cost",
+          "format": "time_series",
+          "legendFormat": "Total Cost",
+          "refId": "A"
+        },
+        {
+          "expr": "cloud_cost_by_service",
+          "format": "time_series",
+          "legendFormat": "{{service}} Cost",
+          "refId": "B"
+        },
+        {
+          "expr": "cloud_cost_trend",
+          "format": "time_series",
+          "legendFormat": "Cost Trend",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Network Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "cloud_network_bandwidth",
+          "format": "time_series",
+          "legendFormat": "Bandwidth",
+          "refId": "A"
+        },
+        {
+          "expr": "cloud_network_latency",
+          "format": "time_series",
+          "legendFormat": "Latency",
+          "refId": "B"
+        },
+        {
+          "expr": "cloud_network_errors",
+          "format": "time_series",
+          "legendFormat": "Errors",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Service Health",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "cloud_service_uptime",
+          "format": "time_series",
+          "legendFormat": "{{service}} Uptime",
+          "refId": "A"
+        },
+        {
+          "expr": "cloud_service_health_score",
+          "format": "time_series",
+          "legendFormat": "{{service}} Health",
+          "refId": "B"
+        },
+        {
+          "expr": "cloud_service_events",
+          "format": "time_series",
+          "legendFormat": "{{service}} Events",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Security Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "cloud_security_alerts",
+          "format": "time_series",
+          "legendFormat": "Security Alerts",
+          "refId": "A"
+        },
+        {
+          "expr": "cloud_security_vulnerabilities",
+          "format": "time_series",
+          "legendFormat": "Vulnerabilities",
+          "refId": "B"
+        },
+        {
+          "expr": "cloud_security_compliance",
+          "format": "time_series",
+          "legendFormat": "Compliance Score",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "cloud",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Cloud Infrastructure Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

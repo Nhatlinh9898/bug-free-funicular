@@ -1,0 +1,417 @@
+.file-share {
+  width: 100%;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 2rem;
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.file-share-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 2rem;
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.file-share-header h2 {
+  margin: 0;
+  font-size: 1.5rem;
+  color: #333;
+}
+
+.share-history {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.share-history button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background-color: #f0f0f0;
+  color: #333;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.share-history button:hover {
+  background-color: #e0e0e0;
+}
+
+.history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+  margin-top: 1rem;
+  padding: 1rem;
+  background-color: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.05);
+}
+
+.history-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.5rem;
+  border-radius: 4px;
+  background-color: #f8f9fa;
+}
+
+.file-share-content {
+  display: grid;
+  grid-template-columns: 2fr 1fr;
+  gap: 2rem;
+}
+
+.file-list {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+  padding: 1rem;
+}
+
+.file-item {
+  display: flex;
+  align-items: center;
+  padding: 1rem;
+  border-radius: 6px;
+  background-color: white;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.file-item:hover {
+  background-color: #f8fff8;
+}
+
+.file-item.selected {
+  background-color: #e8f5e9;
+  border-left: 4px solid #2ecc71;
+}
+
+.file-icon {
+  font-size: 1.5rem;
+  color: #666;
+  margin-right: 1rem;
+}
+
+.file-info {
+  flex: 1;
+}
+
+.file-name {
+  font-weight: 500;
+  color: #333;
+  margin-bottom: 0.25rem;
+}
+
+.file-size {
+  font-size: 0.9rem;
+  color: #666;
+}
+
+.file-collaborators {
+  font-size: 0.9rem;
+  color: #666;
+  padding: 0.5rem;
+  border-radius: 4px;
+  background-color: #f8f9fa;
+}
+
+.file-share-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.share-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.share-options {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1rem;
+  background-color: #f8f9fa;
+  border-radius: 8px;
+}
+
+.option-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.option-group label {
+  font-weight: 500;
+  color: #333;
+}
+
+.option-group select,
+.option-group input {
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.permissions {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.permissions label {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.permissions input[type="checkbox"] {
+  width: 1.2rem;
+  height: 1.2rem;
+}
+
+.share-button {
+  padding: 1rem 2rem;
+  border: none;
+  border-radius: 6px;
+  background-color: #2ecc71;
+  color: white;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+
+.share-button:hover {
+  background-color: #27ae60;
+}
+
+.share-button:disabled {
+  opacity: 0.7;
+  cursor: not-allowed;
+}
+
+.spinner {
+  width: 1.2rem;
+  height: 1.2rem;
+  border: 3px solid #fff;
+  border-top: 3px solid rgba(255, 255, 255, 0.3);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.share-link {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+  padding: 1.5rem;
+  border-radius: 8px;
+  background-color: #f8f9fa;
+}
+
+.link-info {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.link-label {
+  font-weight: 500;
+  color: #333;
+}
+
+.link-info input {
+  flex: 1;
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.copy-button {
+  padding: 0.75rem 1.5rem;
+  background-color: #2980b9;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.copy-button:hover {
+  background-color: #2573a6;
+}
+
+.share-actions {
+  display: flex;
+  gap: 1rem;
+}
+
+.revoke-button,
+.regenerate-button {
+  padding: 0.75rem 1.5rem;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.revoke-button {
+  background-color: #e74c3c;
+  color: white;
+}
+
+.revoke-button:hover {
+  background-color: #c0392b;
+}
+
+.regenerate-button {
+  background-color: #f1c40f;
+  color: #333;
+}
+
+.regenerate-button:hover {
+  background-color: #f39c12;
+}
+
+.collaboration-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.collaborator-input {
+  display: flex;
+  gap: 1rem;
+}
+
+.collaborator-input select,
+.collaborator-input button {
+  padding: 0.75rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  font-size: 0.9rem;
+}
+
+.collaborator-input select {
+  flex: 1;
+}
+
+.collaborator-input button {
+  background-color: #2ecc71;
+  color: white;
+  border: none;
+  cursor: pointer;
+}
+
+.current-collaborators {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.current-collaborators h4 {
+  margin: 0;
+  font-size: 1rem;
+  color: #333;
+}
+
+.collaborator-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0.75rem;
+  border-radius: 6px;
+  background-color: #f8f9fa;
+}
+
+.collaborator-item button {
+  padding: 0.5rem 1rem;
+  border: none;
+  border-radius: 4px;
+  background-color: #e74c3c;
+  color: white;
+  cursor: pointer;
+}
+
+.convert-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.convert-options {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.convert-option {
+  padding: 0.75rem 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.convert-option:hover {
+  background-color: #f8f9fa;
+}
+
+.convert-option.active {
+  background-color: #2ecc71;
+  color: white;
+  border-color: #2ecc71;
+}
+
+.compress-group {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.compress-options {
+  display: flex;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.compress-option {
+  padding: 0.75rem 1.5rem;
+  border: 1px solid #ddd;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.compress-option:hover {
+  background-color: #f8f9fa;
+}
+
+.compress-option.active {
+  background-color: #2ecc71;
+  color: white;
+  border-color: #2ecc71;
+}

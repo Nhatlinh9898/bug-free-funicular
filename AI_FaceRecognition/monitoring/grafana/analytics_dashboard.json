@@ -1,0 +1,202 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "Analytics Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Real-time Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "analytics_events_rate",
+          "format": "time_series",
+          "legendFormat": "Event Rate",
+          "refId": "A"
+        },
+        {
+          "expr": "analytics_data_volume",
+          "format": "time_series",
+          "legendFormat": "Data Volume",
+          "refId": "B"
+        },
+        {
+          "expr": "analytics_processing_latency",
+          "format": "time_series",
+          "legendFormat": "Processing Latency",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Data Quality",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "analytics_data_quality_score",
+          "format": "time_series",
+          "legendFormat": "Quality Score",
+          "refId": "A"
+        },
+        {
+          "expr": "analytics_data_completeness",
+          "format": "time_series",
+          "legendFormat": "Completeness",
+          "refId": "B"
+        },
+        {
+          "expr": "analytics_data_accuracy",
+          "format": "time_series",
+          "legendFormat": "Accuracy",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Stream Processing",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "analytics_stream_throughput",
+          "format": "time_series",
+          "legendFormat": "Throughput",
+          "refId": "A"
+        },
+        {
+          "expr": "analytics_stream_backpressure",
+          "format": "time_series",
+          "legendFormat": "Backpressure",
+          "refId": "B"
+        },
+        {
+          "expr": "analytics_stream_errors",
+          "format": "time_series",
+          "legendFormat": "Errors",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Resource Usage",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "analytics_cpu_usage",
+          "format": "time_series",
+          "legendFormat": "CPU Usage",
+          "refId": "A"
+        },
+        {
+          "expr": "analytics_memory_usage",
+          "format": "time_series",
+          "legendFormat": "Memory Usage",
+          "refId": "B"
+        },
+        {
+          "expr": "analytics_storage_usage",
+          "format": "time_series",
+          "legendFormat": "Storage Usage",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Analytics Performance",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "analytics_query_performance",
+          "format": "time_series",
+          "legendFormat": "{{query}} Performance",
+          "refId": "A"
+        },
+        {
+          "expr": "analytics_model_accuracy",
+          "format": "time_series",
+          "legendFormat": "Model Accuracy",
+          "refId": "B"
+        },
+        {
+          "expr": "analytics_prediction_latency",
+          "format": "time_series",
+          "legendFormat": "Prediction Latency",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "analytics",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Real-time Analytics Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

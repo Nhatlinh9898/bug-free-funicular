@@ -1,0 +1,26 @@
+{
+  "name": "embc-kyc-verification",
+  "version": "1.0.0",
+  "description": "EMBC KYC Verification - Enterprise-grade identity verification solution",
+  "main": "index.js",
+  "scripts": {
+    "start": "firebase emulators:start --only functions",
+    "deploy": "firebase deploy --only functions",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": [
+    "kyc",
+    "identity-verification",
+    "embc",
+    "biometric",
+    "authentication"
+  ],
+  "author": "EMBC Team",
+  "license": "Proprietary",
+  "dependencies": {
+    "crypto": "^1.0.1",
+    "firebase-admin": "^13.0.1",
+    "firebase-functions": "^6.1.1",
+    "node-fetch": "^3.3.2"
+  }
+}

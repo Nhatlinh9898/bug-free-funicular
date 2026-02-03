@@ -1,0 +1,141 @@
+.file-metadata {
+  background-color: white;
+  border-radius: 8px;
+  padding: 1.5rem;
+  margin-bottom: 1rem;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.metadata-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 1.5rem;
+  border-bottom: 1px solid var(--border-color);
+  padding-bottom: 1rem;
+}
+
+.metadata-header h3 {
+  margin: 0;
+  font-size: 1.5rem;
+}
+
+.sync-status {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.5rem 1rem;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+.sync-status.syncing {
+  background-color: #f0f7ff;
+  color: #3498db;
+}
+
+.sync-status.synced {
+  background-color: #e8f5e9;
+  color: #2e7d32;
+}
+
+.sync-status.error {
+  background-color: #fff3f3;
+  color: #c62828;
+}
+
+.sync-icon {
+  font-size: 1.25rem;
+}
+
+.metadata-content {
+  margin-bottom: 1.5rem;
+}
+
+.basic-info {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.info-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.info-label {
+  font-weight: 500;
+  color: var(--secondary-color);
+}
+
+.info-value {
+  color: var(--text-color);
+}
+
+.custom-metadata {
+  background-color: var(--card-background);
+  padding: 1rem;
+  border-radius: 4px;
+}
+
+.custom-metadata h4 {
+  margin: 0 0 1rem 0;
+  color: var(--primary-color);
+}
+
+.metadata-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 1rem;
+}
+
+.metadata-item {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.metadata-label {
+  font-weight: 500;
+  color: var(--secondary-color);
+}
+
+.metadata-value {
+  color: var(--text-color);
+}
+
+.metadata-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 1rem;
+}
+
+.update-button {
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.update-button:hover {
+  background-color: #2980b9;
+}
+
+.sync-button {
+  padding: 0.5rem 1rem;
+  background-color: var(--primary-color);
+  color: white;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.sync-button:hover {
+  background-color: #2980b9;
+}

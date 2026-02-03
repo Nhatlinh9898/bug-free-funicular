@@ -1,0 +1,13 @@
+**/bin/**
+**/obj/**
+**.mono/registry/CurrentUser/**
+**/.dtbcache.v2**
+**.vsidx
+**.suo
+**/.vs/**
+**.env**
+**Database.db-shm
+**Database.db-wal
+
+appsettings.Development.json
+.env

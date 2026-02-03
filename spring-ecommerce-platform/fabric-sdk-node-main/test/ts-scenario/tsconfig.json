@@ -1,0 +1,30 @@
+{
+    "$schema": "https://json.schemastore.org/tsconfig",
+    "compilerOptions": {
+        "target": "es2018",
+        "module": "commonjs",
+        "moduleResolution": "node",
+        "esModuleInterop": true,
+        "declaration": true,
+        "declarationMap": true,
+        "sourceMap": true,
+        "noUnusedLocals": true,
+        "noImplicitReturns": true,
+        "noImplicitAny": false,
+        "outDir": "lib",
+        "rootDir": "src",
+        "lib": ["es2018", "esnext.asynciterable"],
+        // Temporarily disable Node.js types since @types/node is not installed yet
+        "types": [],
+        "typeRoots": [
+            "./src/types",
+            "./node_modules/@types"
+        ],
+        "resolveJsonModule": true,
+        "skipLibCheck": true,
+        "forceConsistentCasingInFileNames": true,
+        "strict": false
+    },
+    "include": ["src/**/*.ts", "src/types/**/*.d.ts"],
+    "exclude": ["node_modules", "**/*.spec.ts"]
+}

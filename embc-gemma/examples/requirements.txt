@@ -1,0 +1,23 @@
+# Core dependencies
+jax>=0.4.13
+jaxlib>=0.4.13
+flax>=0.6.11
+optax>=0.1.7
+numpy>=1.22.0
+tqdm>=4.65.0
+
+# Data processing
+sentencepiece>=0.1.99
+huggingface-hub>=0.16.0
+datasets>=2.12.0
+
+# Utilities
+pyyaml>=6.0
+tensorboardX>=2.6
+
+# Testing
+pytest>=7.3.1
+pytest-xdist>=3.2.1
+
+# Optional (for GPU support)
+# jax[cuda12_pip] - Install with appropriate CUDA version if using GPU

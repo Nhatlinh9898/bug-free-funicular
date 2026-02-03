@@ -1,0 +1,203 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "AI Identity Verification Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Face Recognition Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "face_recognition_success_rate",
+          "format": "time_series",
+          "legendFormat": "Success Rate",
+          "refId": "A"
+        },
+        {
+          "expr": "face_recognition_processing_time",
+          "format": "time_series",
+          "legendFormat": "Processing Time",
+          "refId": "B"
+        },
+        {
+          "expr": "face_recognition_error_rate",
+          "format": "time_series",
+          "legendFormat": "Error Rate",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Voice Recognition Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "voice_recognition_success_rate",
+          "format": "time_series",
+          "legendFormat": "Success Rate",
+          "refId": "A"
+        },
+        {
+          "expr": "voice_recognition_processing_time",
+          "format": "time_series",
+          "legendFormat": "Processing Time",
+          "refId": "B"
+        },
+        {
+          "expr": "voice_recognition_error_rate",
+          "format": "time_series",
+          "legendFormat": "Error Rate",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Blockchain Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "blockchain_transaction_success_rate",
+          "format": "time_series",
+          "legendFormat": "Success Rate",
+          "refId": "A"
+        },
+        {
+          "expr": "blockchain_transaction_processing_time",
+          "format": "time_series",
+          "legendFormat": "Processing Time",
+          "refId": "B"
+        },
+        {
+          "expr": "blockchain_gas_usage",
+          "format": "time_series",
+          "legendFormat": "Gas Usage",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "API Performance",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "api_response_time",
+          "format": "time_series",
+          "legendFormat": "Response Time",
+          "refId": "A"
+        },
+        {
+          "expr": "api_request_rate",
+          "format": "time_series",
+          "legendFormat": "Request Rate",
+          "refId": "B"
+        },
+        {
+          "expr": "api_error_rate",
+          "format": "time_series",
+          "legendFormat": "Error Rate",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "System Resources",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "process_cpu_seconds_total",
+          "format": "time_series",
+          "legendFormat": "CPU Usage",
+          "refId": "A"
+        },
+        {
+          "expr": "process_resident_memory_bytes",
+          "format": "time_series",
+          "legendFormat": "Memory Usage",
+          "refId": "B"
+        },
+        {
+          "expr": "node_filesystem_avail_bytes",
+          "format": "time_series",
+          "legendFormat": "Disk Space",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "ai",
+    "identity",
+    "verification",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "AI Identity Verification Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

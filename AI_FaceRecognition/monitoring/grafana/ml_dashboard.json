@@ -1,0 +1,202 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "ML Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Model Performance",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "ml_model_accuracy",
+          "format": "time_series",
+          "legendFormat": "Accuracy",
+          "refId": "A"
+        },
+        {
+          "expr": "ml_model_precision",
+          "format": "time_series",
+          "legendFormat": "Precision",
+          "refId": "B"
+        },
+        {
+          "expr": "ml_model_recall",
+          "format": "time_series",
+          "legendFormat": "Recall",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Training Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "ml_training_loss",
+          "format": "time_series",
+          "legendFormat": "Loss",
+          "refId": "A"
+        },
+        {
+          "expr": "ml_training_accuracy",
+          "format": "time_series",
+          "legendFormat": "Training Accuracy",
+          "refId": "B"
+        },
+        {
+          "expr": "ml_training_time",
+          "format": "time_series",
+          "legendFormat": "Training Time",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Inference Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "ml_inference_latency",
+          "format": "time_series",
+          "legendFormat": "Latency",
+          "refId": "A"
+        },
+        {
+          "expr": "ml_inference_rate",
+          "format": "time_series",
+          "legendFormat": "Rate",
+          "refId": "B"
+        },
+        {
+          "expr": "ml_inference_errors",
+          "format": "time_series",
+          "legendFormat": "Errors",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Resource Usage",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "ml_gpu_usage",
+          "format": "time_series",
+          "legendFormat": "GPU Usage",
+          "refId": "A"
+        },
+        {
+          "expr": "ml_memory_usage",
+          "format": "time_series",
+          "legendFormat": "Memory Usage",
+          "refId": "B"
+        },
+        {
+          "expr": "ml_cpu_usage",
+          "format": "time_series",
+          "legendFormat": "CPU Usage",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Model Management",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "ml_model_version",
+          "format": "time_series",
+          "legendFormat": "Version",
+          "refId": "A"
+        },
+        {
+          "expr": "ml_model_deployments",
+          "format": "time_series",
+          "legendFormat": "Deployments",
+          "refId": "B"
+        },
+        {
+          "expr": "ml_model_drift",
+          "format": "time_series",
+          "legendFormat": "Drift Score",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "ml",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Machine Learning Performance Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

@@ -1,0 +1,13 @@
+{
+  "$schema": "https://json.schemastore.org/package.json",
+  "name": "blockchain-ecommerce",
+  "version": "1.0.0",
+  "description": "Blockchain-based e-commerce system",
+  "main": "deploy.js",
+  "scripts": {
+    "deploy": "node deploy.js"
+  },
+  "dependencies": {
+    "web3": "^1.5.3"
+  }
+}

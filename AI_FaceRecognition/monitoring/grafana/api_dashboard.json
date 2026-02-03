@@ -1,0 +1,202 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "API Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Request Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "api_request_rate",
+          "format": "time_series",
+          "legendFormat": "{{endpoint}} Rate",
+          "refId": "A"
+        },
+        {
+          "expr": "api_request_latency",
+          "format": "time_series",
+          "legendFormat": "{{endpoint}} Latency",
+          "refId": "B"
+        },
+        {
+          "expr": "api_request_errors",
+          "format": "time_series",
+          "legendFormat": "{{endpoint}} Errors",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Response Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "api_response_time",
+          "format": "time_series",
+          "legendFormat": "{{endpoint}} Response Time",
+          "refId": "A"
+        },
+        {
+          "expr": "api_response_size",
+          "format": "time_series",
+          "legendFormat": "{{endpoint}} Response Size",
+          "refId": "B"
+        },
+        {
+          "expr": "api_response_status",
+          "format": "time_series",
+          "legendFormat": "{{endpoint}} Status",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Performance Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "api_performance_score",
+          "format": "time_series",
+          "legendFormat": "Performance Score",
+          "refId": "A"
+        },
+        {
+          "expr": "api_response_time_percentile",
+          "format": "time_series",
+          "legendFormat": "{{percentile}} Response Time",
+          "refId": "B"
+        },
+        {
+          "expr": "api_throughput",
+          "format": "time_series",
+          "legendFormat": "{{endpoint}} Throughput",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Security Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "api_security_events",
+          "format": "time_series",
+          "legendFormat": "{{event}} Events",
+          "refId": "A"
+        },
+        {
+          "expr": "api_authentication_failures",
+          "format": "time_series",
+          "legendFormat": "Authentication Failures",
+          "refId": "B"
+        },
+        {
+          "expr": "api_rate_limit_hits",
+          "format": "time_series",
+          "legendFormat": "Rate Limit Hits",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "API Health",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "api_health_score",
+          "format": "time_series",
+          "legendFormat": "Health Score",
+          "refId": "A"
+        },
+        {
+          "expr": "api_availability",
+          "format": "time_series",
+          "legendFormat": "{{endpoint}} Availability",
+          "refId": "B"
+        },
+        {
+          "expr": "api_degradation",
+          "format": "time_series",
+          "legendFormat": "{{endpoint}} Degradation",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "api",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "API Performance Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

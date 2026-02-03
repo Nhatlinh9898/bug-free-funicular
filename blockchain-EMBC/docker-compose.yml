@@ -1,0 +1,44 @@
+version: '3.8'
+
+services:
+  embc-node:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: embc-node
+    restart: unless-stopped
+    ports:
+      - "8545:8545" # HTTP-RPC
+      - "8546:8546" # WebSocket
+      - "30303:30303" # P2P
+      - "30303:30303/udp" # P2P (UDP)
+    volumes:
+      - ./data:/root/.embc
+      - ./keystore:/root/.embc/keystore
+    environment:
+      - NODE_NAME=EMBC-MarketChain-Node
+      - NETWORK_ID=2024
+      - RPC_ENABLED=true
+      - RPC_HOST=0.0.0.0
+      - RPC_PORT=8545
+      - WS_ENABLED=true
+      - WS_HOST=0.0.0.0
+      - WS_PORT=8546
+      - METRICS_ENABLED=false
+    networks:
+      - embc-net
+
+  embc-explorer:
+    image: trufflesuite/ganache
+    container_name: embc-explorer
+    restart: unless-stopped
+    ports:
+      - "8080:80"
+    depends_on:
+      - embc-node
+    networks:
+      - embc-net
+
+networks:
+  embc-net:
+    driver: bridge

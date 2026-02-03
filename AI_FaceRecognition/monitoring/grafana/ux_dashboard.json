@@ -1,0 +1,202 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "User Experience Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "User Activity",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "ux_active_users",
+          "format": "time_series",
+          "legendFormat": "Active Users",
+          "refId": "A"
+        },
+        {
+          "expr": "ux_session_duration",
+          "format": "time_series",
+          "legendFormat": "Session Duration",
+          "refId": "B"
+        },
+        {
+          "expr": "ux_page_views",
+          "format": "time_series",
+          "legendFormat": "Page Views",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "User Satisfaction",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "ux_user_satisfaction_score",
+          "format": "time_series",
+          "legendFormat": "Satisfaction Score",
+          "refId": "A"
+        },
+        {
+          "expr": "ux_feature_usage",
+          "format": "time_series",
+          "legendFormat": "{{feature}} Usage",
+          "refId": "B"
+        },
+        {
+          "expr": "ux_user_feedback",
+          "format": "time_series",
+          "legendFormat": "{{type}} Feedback",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Performance Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "ux_page_load_time",
+          "format": "time_series",
+          "legendFormat": "Page Load Time",
+          "refId": "A"
+        },
+        {
+          "expr": "ux_response_time",
+          "format": "time_series",
+          "legendFormat": "Response Time",
+          "refId": "B"
+        },
+        {
+          "expr": "ux_error_rate",
+          "format": "time_series",
+          "legendFormat": "Error Rate",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "User Behavior",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "ux_conversion_rate",
+          "format": "time_series",
+          "legendFormat": "Conversion Rate",
+          "refId": "A"
+        },
+        {
+          "expr": "ux_dropoff_rate",
+          "format": "time_series",
+          "legendFormat": "Dropoff Rate",
+          "refId": "B"
+        },
+        {
+          "expr": "ux_bounce_rate",
+          "format": "time_series",
+          "legendFormat": "Bounce Rate",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Accessibility Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "ux_accessibility_score",
+          "format": "time_series",
+          "legendFormat": "Accessibility Score",
+          "refId": "A"
+        },
+        {
+          "expr": "ux_device_distribution",
+          "format": "time_series",
+          "legendFormat": "{{device}} Usage",
+          "refId": "B"
+        },
+        {
+          "expr": "ux_browser_distribution",
+          "format": "time_series",
+          "legendFormat": "{{browser}} Usage",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "ux",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "User Experience Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

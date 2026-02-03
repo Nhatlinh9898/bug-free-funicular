@@ -1,0 +1,71 @@
+package com.embc.aiblockchain.dto.education;
+
+import lombok.Data;
+import java.time.LocalDateTime;
+import java.util.Set;
+
+@Data
+public class DiscussionReplyDTO {
+    private Long id;
+    private String content;
+    private Long authorId;
+    private String authorName;
+    private String authorAvatar;
+    private Long topicId;
+    private Long parentReplyId;
+    private String parentReplyAuthorName;
+    private Integer level;
+    private Boolean isSolution;
+    private Integer likeCount;
+    private Integer replyCount;
+    private LocalDateTime createdAt;
+    private LocalDateTime updatedAt;
+    private Boolean isEdited;
+    private Boolean isPinned;
+    private Boolean isAnonymous;
+    private String status; // ACTIVE, DELETED, HIDDEN, FLAGGED
+    private Set<String> mentionedUserIds;
+    private Set<String> attachmentUrls;
+    private String ipAddress;
+    private String userAgent;
+    private String deviceInfo;
+    private String externalId;
+    private String externalSource;
+    private String externalUrl;
+    private String metadata;
+    private Boolean isBestAnswer;
+    private Integer helpfulVotes;
+    private Integer unhelpfulVotes;
+    private String moderationStatus;
+    private String moderationNotes;
+    private Long moderatedBy;
+    private LocalDateTime moderatedAt;
+    private String moderationReason;
+    private String language;
+    private String sentimentAnalysis;
+    private String emotionAnalysis;
+    private String topicTitle;
+    private String topicStatus;
+    private String topicType;
+    private String topicSubject;
+    private String topicCategory;
+    private String topicSubcategory;
+    private String topicDifficultyLevel;
+    private String topicPrivacyLevel;
+    private String topicModerationStatus;
+    private Boolean hasReplies;
+    private Boolean hasLiked;
+    private Boolean hasReported;
+    private Boolean canEdit;
+    private Boolean canDelete;
+    private Boolean canPin;
+    private Boolean canMarkAsSolution;
+    private Boolean canReport;
+    private Boolean canLike;
+    private Boolean canReply;
+    private Boolean canView;
+    private String[] attachments;
+    private String[] mentions;
+    private String[] tags;
+    private String[] categories;
+}

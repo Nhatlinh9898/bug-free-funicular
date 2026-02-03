@@ -1,0 +1,202 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "AI Recognition Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Face Recognition Performance",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "face_recognition_accuracy",
+          "format": "time_series",
+          "legendFormat": "Accuracy",
+          "refId": "A"
+        },
+        {
+          "expr": "face_recognition_precision",
+          "format": "time_series",
+          "legendFormat": "Precision",
+          "refId": "B"
+        },
+        {
+          "expr": "face_recognition_recall",
+          "format": "time_series",
+          "legendFormat": "Recall",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Voice Recognition Performance",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "voice_recognition_accuracy",
+          "format": "time_series",
+          "legendFormat": "Accuracy",
+          "refId": "A"
+        },
+        {
+          "expr": "voice_recognition_precision",
+          "format": "time_series",
+          "legendFormat": "Precision",
+          "refId": "B"
+        },
+        {
+          "expr": "voice_recognition_recall",
+          "format": "time_series",
+          "legendFormat": "Recall",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Model Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "model_inference_time",
+          "format": "time_series",
+          "legendFormat": "Inference Time",
+          "refId": "A"
+        },
+        {
+          "expr": "model_memory_usage",
+          "format": "time_series",
+          "legendFormat": "Memory Usage",
+          "refId": "B"
+        },
+        {
+          "expr": "model_cpu_usage",
+          "format": "time_series",
+          "legendFormat": "CPU Usage",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Data Processing",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "data_preprocessing_time",
+          "format": "time_series",
+          "legendFormat": "Preprocessing Time",
+          "refId": "A"
+        },
+        {
+          "expr": "data_validation_rate",
+          "format": "time_series",
+          "legendFormat": "Validation Rate",
+          "refId": "B"
+        },
+        {
+          "expr": "data_error_rate",
+          "format": "time_series",
+          "legendFormat": "Error Rate",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Resource Utilization",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "gpu_utilization",
+          "format": "time_series",
+          "legendFormat": "GPU Usage",
+          "refId": "A"
+        },
+        {
+          "expr": "gpu_memory_usage",
+          "format": "time_series",
+          "legendFormat": "GPU Memory",
+          "refId": "B"
+        },
+        {
+          "expr": "gpu_temperature",
+          "format": "time_series",
+          "legendFormat": "GPU Temp",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "ai",
+    "recognition",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "AI Recognition Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{contracts/base}">
+<head>
+    <title>Hợp Đồng Lao Động</title>
+</head>
+<body>
+    <div layout:fragment="content">
+        <div class="contract-header text-center">
+            <h1 class="contract-title">HỢP ĐỒNG LAO ĐỘNG</h1>
+            <p class="mb-0">Số: <span th:text="${contract.contractNumber}">[Số hợp đồng]</span></p>
+            <p class="text-muted">(Áp dụng đối với người lao động làm việc theo chế độ hợp đồng lao động)</p>
+        </div>
+
+        <div class="contract-body">
+            <div class="mb-4">
+                <p class="mb-1">Căn cứ Bộ luật Lao động ngày 20 tháng 11 năm 2019;</p>
+                <p class="mb-1">Căn cứ nhu cầu và khả năng của hai bên,</p>
+                <p class="mb-1">Hôm nay, ngày <span th:text="${#temporals.format(contract.effectiveDate, 'dd')}">[ngày]</span> tháng <span th:text="${#temporals.format(contract.effectiveDate, 'MM')}">[tháng]</span> năm <span th:text="${#temporals.format(contract.effectiveDate, 'yyyy')}">[năm]</span>,</p>
+                <p class="mb-1">Tại địa chỉ: <span th:text="${company.address}">[Địa chỉ công ty]</span></p>
+            </div>
+
+            <div class="text-center mb-4">
+                <h4>CHÚNG TÔI GỒM</h4>
+            </div>
+
+            <div class="mb-4">
+                <h5>BÊN A: <span th:text="${company.name}">[TÊN CÔNG TY]</span></h5>
+                <p class="mb-1">Địa chỉ: <span th:text="${company.address}">[Địa chỉ công ty]</span></p>
+                <p class="mb-1">Mã số thuế: <span th:text="${company.taxCode}">[Mã số thuế]</span></p>
+                <p class="mb-1">Đại diện bởi: <span th:text="${company.representative}">[Người đại diện]</span></p>
+                <p class="mb-1">Chức vụ: <span th:text="${company.position}">[Chức vụ]</span></p>
+            </div>
+
+            <div class="mb-4">
+                <h5>BÊN B: <span th:text="${employee.fullName}">[HỌ VÀ TÊN NHÂN VIÊN]</span></h5>
+                <p class="mb-1">Ngày sinh: <span th:text="${#temporals.format(employee.dateOfBirth, 'dd/MM/yyyy')}">[Ngày sinh]</span></p>
+                <p class="mb-1">Giới tính: <span th:text="${employee.gender}">[Giới tính]</span></p>
+                <p class="mb-1">Số CMND/CCCD: <span th:text="${employee.idNumber}">[Số CMND/CCCD]</span></p>
+                <p class="mb-1">Ngày cấp: <span th:text="${#temporals.format(employee.idIssueDate, 'dd/MM/yyyy')}">[Ngày cấp]</span></p>
+                <p class="mb-1">Nơi cấp: <span th:text="${employee.idIssuePlace}">[Nơi cấp]</span></p>
+                <p class="mb-1">Địa chỉ thường trú: <span th:text="${employee.permanentAddress}">[Địa chỉ thường trú]</span></p>
+                <p class="mb-1">Điện thoại: <span th:text="${employee.phone}">[Số điện thoại]</span></p>
+            </div>
+
+            <div class="mb-4">
+                <p>Sau khi bàn bạc, thỏa thuận, hai bên thống nhất ký kết Hợp đồng lao động với các điều khoản sau đây:</p>
+            </div>
+
+            <div class="mb-4">
+                <h5>ĐIỀU 1: CÔNG VIỆC VÀ ĐỊA ĐIỂM LÀM VIỆC</h5>
+                <p>1. Bên B được nhận vào làm việc tại <span th:text="${company.name}">[Tên công ty]</span> với vị trí công việc: <span th:text="${employee.position}">[Vị trí công việc]</span>.</p>
+                <p>2. Địa điểm làm việc: <span th:text="${employee.workLocation}">[Địa điểm làm việc]</span>.</p>
+                <p>3. Mô tả công việc: <span th:text="${employee.jobDescription}">[Mô tả công việc]</span>.</p>
+            </div>
+
+            <div class="mb-4">
+                <h5>ĐIỀU 2: THỜI HẠN HỢP ĐỒNG</h5>
+                <p>1. Hợp đồng có thời hạn <span th:text="${contract.durationMonths}">[Số tháng]</span> tháng, từ ngày <span th:text="${#temporals.format(contract.effectiveDate, 'dd/MM/yyyy')}">[Ngày bắt đầu]</span> đến hết ngày <span th:text="${#temporals.format(contract.expirationDate, 'dd/MM/yyyy')}">[Ngày kết thúc]</span>.</p>
+                <p>2. Thời gian thử việc: <span th:text="${contract.probationPeriod}">[Thời gian thử việc]</span> tháng.</p>
+            </div>
+
+            <div class="mb-4">
+                <h5>ĐIỀU 3: CHẾ ĐỘ LƯƠNG, THƯỞNG VÀ PHÚC LỢI</h5>
+                <p>1. Mức lương chính: <span th:text="${#numbers.formatDecimal(contract.salary, 0, 'COMMA', 0, 'POINT')}">[Mức lương]</span> VNĐ/tháng.</p>
+                <p>2. Hình thức trả lương: Chuyển khoản vào tài khoản ngân hàng của người lao động.</p>
+                <p>3. Thời điểm trả lương: Ngày <span th:text="${company.payday}">[Ngày trả lương]</span> hàng tháng.</p>
+                <p>4. Chế độ thưởng: Theo quy định của công ty và hiệu quả công việc.</p>
+                <p>5. Các chế độ phúc lợi khác: Theo quy định của pháp luật và chính sách của công ty.</p>
+            </div>
+
+            <div class="mb-4">
+                <h5>ĐIỀU 4: THỜI GIỜ LÀM VIỆC, THỜI GIỜ NGHỈ NGƠI</h5>
+                <p>1. Thời gian làm việc: <span th:text="${employee.workingHours}">[Số giờ]</span> giờ/ngày, từ thứ 2 đến thứ 6 hàng tuần.</p>
+                <p>2. Thời gian nghỉ trưa: <span th:text="${employee.breakTime}">[Thời gian nghỉ trưa]</span> phút.</p>
+                <p>3. Ngày nghỉ hàng tuần: Thứ 7, Chủ nhật và các ngày lễ theo quy định của pháp luật.</p>
+                <p>4. Nghỉ phép năm: <span th:text="${employee.annualLeave}">[Số ngày]</span> ngày/năm.</p>
+            </div>
+
+            <div class="signature-block">
+                <div class="row">
+                    <div class="col-md-6 text-center">
+                        <p class="fw-bold">ĐẠI DIỆN BÊN A</p>
+                        <p class="fst-italic">(Ký, ghi rõ họ tên và đóng dấu)</p>
+                        <div class="signature-space" style="height: 100px;"></div>
+                        <p class="fw-bold" th:text="${company.representative}">[Họ tên người đại diện]</p>
+                    </div>
+                    <div class="col-md-6 text-center">
+                        <p class="fw-bold">BÊN B</p>
+                        <p class="fst-italic">(Ký, ghi rõ họ tên)</p>
+                        <div class="signature-space" style="height: 100px;"></div>
+                        <p class="fw-bold" th:text="${employee.fullName}">[Họ tên nhân viên]</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div layout:fragment="scripts">
+        <script>
+            // Add any specific JavaScript for employment contract here
+            document.addEventListener('DOMContentLoaded', function() {
+                console.log('Employment contract template loaded');
+                
+                // Initialize any contract-specific functionality
+                if (typeof web3 !== 'undefined') {
+                    // Connect to smart contract if needed
+                    console.log('Web3 is connected');
+                }
+            });
+        </script>
+    </div>
+</body>
+</html>

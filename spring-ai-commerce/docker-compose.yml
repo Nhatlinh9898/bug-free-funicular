@@ -1,0 +1,86 @@
+version: '3.8'
+
+services:
+  spring-ai-commerce:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    ports:
+      - "8080:8080"
+    environment:
+      - SPRING_DATASOURCE_URL=jdbc:mysql://db:3306/ecommerce_db
+      - SPRING_DATASOURCE_USERNAME=root
+      - SPRING_DATASOURCE_PASSWORD=root
+      - SPRING_JPA_HIBERNATE_DDL_AUTO=update
+      - SPRING_MAIL_HOST=smtp.gmail.com
+      - SPRING_MAIL_PORT=587
+      - SPRING_MAIL_USERNAME=your-email@gmail.com
+      - SPRING_MAIL_PASSWORD=your-app-password
+      - BLOCKCHAIN_NODE_URL=http://blockchain:3000
+      - LOGISTICS_DRONE_MAX_DISTANCE=100.0
+      - LOGISTICS_DRONE_MAX_PAYLOAD=5.0
+      - LOGISTICS_DRONE_SPEED=40.0
+      - LOGISTICS_DRONE_BATTERY_CAPACITY=10000.0
+      - LOGISTICS_VEHICLE_MAX_DISTANCE=500.0
+      - LOGISTICS_VEHICLE_MAX_PAYLOAD=1000.0
+      - LOGISTICS_VEHICLE_SPEED=80.0
+      - LOGISTICS_WAREHOUSE_CAPACITY=10000.0
+      - LOGISTICS_WAREHOUSE_LOCATION_LATITUDE=0.0
+      - LOGISTICS_WAREHOUSE_LOCATION_LONGITUDE=0.0
+      - LOGISTICS_ROUTE_OPTIMIZATION_INTERVAL=300
+      - LOGISTICS_ROUTE_RECALCULATION_THRESHOLD=0.1
+      - LOGISTICS_ROUTE_MAX_ALTERNATIVES=3
+      - LOGISTICS_DEMAND_FORECAST_INTERVAL=86400000
+      - LOGISTICS_DEMAND_CONFIDENCE_THRESHOLD=0.7
+      - LOGISTICS_DEMAND_SAFETY_STOCK_MULTIPLIER=1.5
+      - LOGISTICS_MONITORING_INTERVAL=60000
+      - LOGISTICS_MONITORING_TIMEOUT=30000
+      - LOGISTICS_MONITORING_MAX_RETRIES=3
+      - LOGISTICS_EMERGENCY_RESPONSE_TIME=300000
+      - LOGISTICS_EMERGENCY_MAX_DISTANCE=20.0
+      - LOGISTICS_EMERGENCY_SAFETY_MARGIN=1.2
+      - LOGISTICS_FLEET_MAX_VEHICLES=100
+      - LOGISTICS_FLEET_MAINTENANCE_INTERVAL=30
+      - LOGISTICS_FLEET_INSPECTION_THRESHOLD=0.9
+      - LOGISTICS_STORAGE_MAX_CAPACITY=100000.0
+      - LOGISTICS_STORAGE_TEMPERATURE_RANGE=10.0-30.0
+      - LOGISTICS_STORAGE_HUMIDITY_RANGE=30.0-70.0
+      - LOGISTICS_DELIVERY_WINDOW=900000
+      - LOGISTICS_DELIVERY_PRIORITY_THRESHOLD=0.8
+      - LOGISTICS_DELIVERY_REASSIGNMENT_THRESHOLD=0.3
+    depends_on:
+      - db
+      - blockchain
+
+  db:
+    image: mysql:8.0
+    ports:
+      - "3306:3306"
+    environment:
+      - MYSQL_ROOT_PASSWORD=root
+      - MYSQL_DATABASE=ecommerce_db
+    volumes:
+      - db_data:/var/lib/mysql
+
+  blockchain:
+    image: ethereum/client-go:stable
+    ports:
+      - "3000:3000"
+    command: [
+      "--rpc",
+      "--rpcaddr=0.0.0.0",
+      "--rpcport=3000",
+      "--rpcapi=eth,net,web3,personal",
+      "--networkid=1337"
+    ]
+
+  redis:
+    image: redis:alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
+volumes:
+  db_data:
+  redis_data:

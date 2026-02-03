@@ -1,0 +1,134 @@
+:root {
+  /* Light theme */
+  --primary-color: #3498db;
+  --secondary-color: #2c3e50;
+  --background-color: #f5f6fa;
+  --text-color: #2c3e50;
+  --success-color: #2ecc71;
+  --warning-color: #f1c40f;
+  --error-color: #e74c3c;
+  --card-background: white;
+  --card-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  --border-color: #ddd;
+}
+
+.theme-dark {
+  --primary-color: #3498db;
+  --secondary-color: #2c3e50;
+  --background-color: #1a1a1a;
+  --text-color: #f5f6fa;
+  --success-color: #2ecc71;
+  --warning-color: #f1c40f;
+  --error-color: #e74c3c;
+  --card-background: #2d2d2d;
+  --card-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
+  --border-color: #3d3d3d;
+}
+
+/* Theme transitions */
+.theme-dark {
+  transition: background-color 0.3s ease,
+              color 0.3s ease;
+}
+
+/* Component specific theme styles */
+.card {
+  background-color: var(--card-background);
+  border: 1px solid var(--border-color);
+  box-shadow: var(--card-shadow);
+}
+
+.navbar {
+  background-color: var(--secondary-color);
+  color: var(--text-color);
+}
+
+.nav-link:hover {
+  color: var(--primary-color);
+}
+
+.button {
+  background-color: var(--primary-color);
+  border: 1px solid var(--primary-color);
+}
+
+.button:hover {
+  background-color: #2980b9;
+  border-color: #2980b9;
+}
+
+.error {
+  background-color: rgba(231, 76, 60, 0.1);
+  color: var(--error-color);
+}
+
+.success {
+  background-color: rgba(46, 204, 113, 0.1);
+  color: var(--success-color);
+}
+
+/* Syntax highlighter theme */
+.token.comment,
+.token.prolog,
+.token.doctype,
+.token.cdata {
+  color: #969896;
+}
+
+.token.property,
+.token.tag,
+.token.constant,
+.token.symbol,
+.token.deleted {
+  color: #c92c2c;
+}
+
+.token.boolean,
+.token.number {
+  color: #f5871f;
+}
+
+.token.selector,
+.token.attr-name,
+.token.string,
+.token.char,
+.token.builtin,
+.token.inserted {
+  color: #718c00;
+}
+
+.token.entity,
+.token.url,
+.language-css .token.string,
+.style .token.string {
+  color: #3e999f;
+}
+
+.token.atrule,
+.token.attr-value,
+.token.keyword {
+  color: #8959a8;
+}
+
+.token.function {
+  color: #4271ae;
+}
+
+.token.regex,
+.token.important,
+.token.variable {
+  color: #738a05;
+}
+
+.token.important,
+.token.bold {
+  font-weight: bold;
+}
+
+.token.italic {
+  font-style: italic;
+}
+
+.token.entity {
+  cursor: help;
+}

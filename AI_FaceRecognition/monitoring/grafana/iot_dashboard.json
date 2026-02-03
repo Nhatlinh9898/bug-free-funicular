@@ -1,0 +1,202 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "IoT Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Device Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "iot_device_count",
+          "format": "time_series",
+          "legendFormat": "Device Count",
+          "refId": "A"
+        },
+        {
+          "expr": "iot_device_health",
+          "format": "time_series",
+          "legendFormat": "{{device}} Health",
+          "refId": "B"
+        },
+        {
+          "expr": "iot_device_uptime",
+          "format": "time_series",
+          "legendFormat": "{{device}} Uptime",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Data Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "iot_data_rate",
+          "format": "time_series",
+          "legendFormat": "Data Rate",
+          "refId": "A"
+        },
+        {
+          "expr": "iot_data_quality",
+          "format": "time_series",
+          "legendFormat": "Data Quality",
+          "refId": "B"
+        },
+        {
+          "expr": "iot_data_latency",
+          "format": "time_series",
+          "legendFormat": "Data Latency",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Communication Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "iot_network_latency",
+          "format": "time_series",
+          "legendFormat": "Network Latency",
+          "refId": "A"
+        },
+        {
+          "expr": "iot_network_bandwidth",
+          "format": "time_series",
+          "legendFormat": "Network Bandwidth",
+          "refId": "B"
+        },
+        {
+          "expr": "iot_network_errors",
+          "format": "time_series",
+          "legendFormat": "Network Errors",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Security Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "iot_security_events",
+          "format": "time_series",
+          "legendFormat": "{{event}} Events",
+          "refId": "A"
+        },
+        {
+          "expr": "iot_security_vulnerabilities",
+          "format": "time_series",
+          "legendFormat": "Vulnerabilities",
+          "refId": "B"
+        },
+        {
+          "expr": "iot_security_compliance",
+          "format": "time_series",
+          "legendFormat": "Compliance Score",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "IoT Performance",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "iot_performance_score",
+          "format": "time_series",
+          "legendFormat": "Performance Score",
+          "refId": "A"
+        },
+        {
+          "expr": "iot_resource_usage",
+          "format": "time_series",
+          "legendFormat": "{{resource}} Usage",
+          "refId": "B"
+        },
+        {
+          "expr": "iot_system_health",
+          "format": "time_series",
+          "legendFormat": "System Health",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "iot",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "IoT Performance Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

@@ -1,0 +1,203 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "Cloud Infrastructure Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Resource Usage",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "cloud_resource_cpu_usage",
+          "format": "time_series",
+          "legendFormat": "{{resource}} CPU",
+          "refId": "A"
+        },
+        {
+          "expr": "cloud_resource_memory_usage",
+          "format": "time_series",
+          "legendFormat": "{{resource}} Memory",
+          "refId": "B"
+        },
+        {
+          "expr": "cloud_resource_storage_usage",
+          "format": "time_series",
+          "legendFormat": "{{resource}} Storage",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Cost Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "cloud_cost_by_service",
+          "format": "time_series",
+          "legendFormat": "{{service}} Cost",
+          "refId": "A"
+        },
+        {
+          "expr": "cloud_cost_by_region",
+          "format": "time_series",
+          "legendFormat": "{{region}} Cost",
+          "refId": "B"
+        },
+        {
+          "expr": "cloud_cost_trend",
+          "format": "time_series",
+          "legendFormat": "Cost Trend",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Network Performance",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "cloud_network_latency",
+          "format": "time_series",
+          "legendFormat": "{{region}} Latency",
+          "refId": "A"
+        },
+        {
+          "expr": "cloud_network_bandwidth",
+          "format": "time_series",
+          "legendFormat": "{{region}} Bandwidth",
+          "refId": "B"
+        },
+        {
+          "expr": "cloud_network_errors",
+          "format": "time_series",
+          "legendFormat": "{{region}} Errors",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Service Health",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "cloud_service_health_score",
+          "format": "time_series",
+          "legendFormat": "{{service}} Health",
+          "refId": "A"
+        },
+        {
+          "expr": "cloud_service_availability",
+          "format": "time_series",
+          "legendFormat": "{{service}} Availability",
+          "refId": "B"
+        },
+        {
+          "expr": "cloud_service_events",
+          "format": "time_series",
+          "legendFormat": "{{service}} Events",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Infrastructure Performance",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "cloud_infrastructure_performance",
+          "format": "time_series",
+          "legendFormat": "{{region}} Performance",
+          "refId": "A"
+        },
+        {
+          "expr": "cloud_infrastructure_utilization",
+          "format": "time_series",
+          "legendFormat": "{{region}} Utilization",
+          "refId": "B"
+        },
+        {
+          "expr": "cloud_infrastructure_efficiency",
+          "format": "time_series",
+          "legendFormat": "{{region}} Efficiency",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "cloud",
+    "infrastructure",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Cloud Infrastructure Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

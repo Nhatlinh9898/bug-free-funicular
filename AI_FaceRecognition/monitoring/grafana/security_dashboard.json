@@ -1,0 +1,202 @@
+{
+  "annotations": {
+    "list": [
+      {
+        "builtIn": 1,
+        "datasource": "-- Grafana --",
+        "enable": true,
+        "hide": true,
+        "iconColor": "rgba(0, 211, 255, 1)",
+        "name": "Annotations & Alerts",
+        "type": "dashboard"
+      }
+    ]
+  },
+  "editable": true,
+  "gnetId": null,
+  "graphTooltip": 0,
+  "id": null,
+  "links": [],
+  "panels": [
+    {
+      "title": "Security Overview",
+      "type": "row",
+      "gridPos": {
+        "h": 1,
+        "w": 24,
+        "x": 0,
+        "y": 0
+      }
+    },
+    {
+      "title": "Authentication Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "security_auth_success_rate",
+          "format": "time_series",
+          "legendFormat": "Success Rate",
+          "refId": "A"
+        },
+        {
+          "expr": "security_auth_failure_rate",
+          "format": "time_series",
+          "legendFormat": "Failure Rate",
+          "refId": "B"
+        },
+        {
+          "expr": "security_auth_attempts",
+          "format": "time_series",
+          "legendFormat": "Attempts",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Access Control Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 1
+      },
+      "targets": [
+        {
+          "expr": "security_access_requests",
+          "format": "time_series",
+          "legendFormat": "Requests",
+          "refId": "A"
+        },
+        {
+          "expr": "security_access_denials",
+          "format": "time_series",
+          "legendFormat": "Denials",
+          "refId": "B"
+        },
+        {
+          "expr": "security_access_violations",
+          "format": "time_series",
+          "legendFormat": "Violations",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Threat Detection",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 0,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "security_threats_detected",
+          "format": "time_series",
+          "legendFormat": "{{type}} Threats",
+          "refId": "A"
+        },
+        {
+          "expr": "security_threat_severity",
+          "format": "time_series",
+          "legendFormat": "Severity",
+          "refId": "B"
+        },
+        {
+          "expr": "security_threat_response_time",
+          "format": "time_series",
+          "legendFormat": "Response Time",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Compliance Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 12,
+        "x": 12,
+        "y": 9
+      },
+      "targets": [
+        {
+          "expr": "security_compliance_score",
+          "format": "time_series",
+          "legendFormat": "Compliance Score",
+          "refId": "A"
+        },
+        {
+          "expr": "security_policy_violations",
+          "format": "time_series",
+          "legendFormat": "Policy Violations",
+          "refId": "B"
+        },
+        {
+          "expr": "security_audit_events",
+          "format": "time_series",
+          "legendFormat": "Audit Events",
+          "refId": "C"
+        }
+      ]
+    },
+    {
+      "title": "Vulnerability Metrics",
+      "type": "timeseries",
+      "gridPos": {
+        "h": 8,
+        "w": 24,
+        "x": 0,
+        "y": 17
+      },
+      "targets": [
+        {
+          "expr": "security_vulnerabilities",
+          "format": "time_series",
+          "legendFormat": "{{severity}} Vulnerabilities",
+          "refId": "A"
+        },
+        {
+          "expr": "security_vulnerability_patch_status",
+          "format": "time_series",
+          "legendFormat": "Patch Status",
+          "refId": "B"
+        },
+        {
+          "expr": "security_vulnerability_risk_score",
+          "format": "time_series",
+          "legendFormat": "Risk Score",
+          "refId": "C"
+        }
+      ]
+    }
+  ],
+  "refresh": "5s",
+  "schemaVersion": 39,
+  "style": "dark",
+  "tags": [
+    "security",
+    "performance",
+    "monitoring"
+  ],
+  "templating": {
+    "list": []
+  },
+  "time": {
+    "from": "now-1h",
+    "to": "now"
+  },
+  "timepicker": {},
+  "timezone": "",
+  "title": "Security Performance Dashboard",
+  "version": 0,
+  "weekStart": ""
+}

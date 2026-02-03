@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{work/base}">
+<head>
+    <title>Danh sách Báo cáo Công việc</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+</head>
+<body>
+    <div layout:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">Báo cáo Công việc</h1>
+            <div>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#createReportModal">
+                    <i class="bi bi-plus-lg me-2"></i>Tạo báo cáo mới
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="card mb-4">
+            <div class="card-header">
+                <h5 class="mb-0">Bộ lọc</h5>
+            </div>
+            <div class="card-body">
+                <form id="filterForm" class="row g-3">
+                    <div class="col-md-3">
+                        <label for="reportType" class="form-label">Loại báo cáo</label>
+                        <select class="form-select" id="reportType">
+                            <option value="">Tất cả</option>
+                            <option value="DAILY">Hàng ngày</option>
+                            <option value="WEEKLY">Hàng tuần</option>
+                            <option value="MONTHLY">Hàng tháng</option>
+                            <option value="QUARTERLY">Hàng quý</option>
+                            <option value="YEARLY">Hàng năm</option>
+                            <option value="PROJECT">Theo dự án</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="status" class="form-label">Trạng thái</label>
+                        <select class="form-select" id="status">
+                            <option value="">Tất cả</option>
+                            <option value="DRAFT">Bản nháp</option>
+                            <option value="SUBMITTED">Đã gửi</option>
+                            <option value="APPROVED">Đã duyệt</option>
+                            <option value="REJECTED">Từ chối</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="dateRange" class="form-label">Khoảng thời gian</label>
+                        <input type="text" class="form-control" id="dateRange" placeholder="Chọn khoảng thời gian">
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-funnel me-2"></i>Lọc
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Report List -->
+        <div class="card">
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover" id="reportsTable">
+                        <thead class="table-light">
+                            <tr>
+                                <th>Tiêu đề</th>
+                                <th>Loại</th>
+                                <th>Người báo cáo</th>
+                                <th>Ngày báo cáo</th>
+                                <th>Trạng thái</th>
+                                <th>Đánh giá</th>
+                                <th>Hành động</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Sample Data - Will be populated by JavaScript -->
+                            <tr>
+                                <td>Báo cáo tuần 23</td>
+                                <td><span class="badge bg-info">Tuần</span></td>
+                                <td>Nguyễn Văn A</td>
+                                <td>05/06/2023</td>
+                                <td><span class="badge bg-success">Đã duyệt</span></td>
+                                <td>
+                                    <div class="rating" data-rating="4">
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star-fill text-warning"></i>
+                                        <i class="bi bi-star"></i>
+                                    </div>
+                                </td>
+                                <td>
+                                    <button class="btn btn-sm btn-outline-primary" onclick="viewReport('1')">
+                                        <i class="bi bi-eye"></i>
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary" onclick="editReport('1')">
+                                        <i class="bi bi-pencil"></i>
+                                    </button>
+                                </td>
+                            </tr>
+                            <!-- More rows will be added dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+                
+                <!-- Pagination -->
+                <nav aria-label="Page navigation" class="mt-4">
+                    <ul class="pagination justify-content-center">
+                        <li class="page-item disabled">
+                            <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Trước</a>
+                        </li>
+                        <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                        <li class="page-item"><a class="page-link" href="#">2</a></li>
+                        <li class="page-item"><a class="page-link" href="#">3</a></li>
+                        <li class="page-item">
+                            <a class="page-link" href="#">Tiếp</a>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create Report Modal -->
+    <div class="modal fade" id="createReportModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Tạo báo cáo mới</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="createReportForm">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="reportTitle" class="form-label">Tiêu đề báo cáo <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="reportTitle" required>
+                        </div>
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="reportType" class="form-label">Loại báo cáo <span class="text-danger">*</span></label>
+                                    <select class="form-select" id="reportType" required>
+                                        <option value="">Chọn loại báo cáo</option>
+                                        <option value="DAILY">Hàng ngày</option>
+                                        <option value="WEEKLY">Hàng tuần</option>
+                                        <option value="MONTHLY">Hàng tháng</option>
+                                        <option value="QUARTERLY">Hàng quý</option>
+                                        <option value="YEARLY">Hàng năm</option>
+                                        <option value="PROJECT">Theo dự án</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label for="reportDate" class="form-label">Ngày báo cáo <span class="text-danger">*</span></label>
+                                    <input type="text" class="form-control datepicker" id="reportDate" required>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="mb-3">
+                            <label for="reportContent" class="form-label">Nội dung báo cáo <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="reportContent" rows="5" required></textarea>
+                        </div>
+                        <div class="mb-3">
+                            <label class="form-label">Đính kèm tệp</label>
+                            <div class="dropzone border rounded p-3 text-center" id="fileDropzone">
+                                <i class="bi bi-cloud-arrow-up display-4 text-muted"></i>
+                                <p class="mt-2">Kéo thả tệp vào đây hoặc nhấn để chọn tệp</p>
+                                <input type="file" id="fileInput" class="d-none" multiple>
+                            </div>
+                            <div id="fileList" class="mt-2">
+                                <!-- File list will be shown here -->
+                            </div>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                        <button type="button" class="btn btn-outline-primary" id="saveDraftBtn">Lưu nháp</button>
+                        <button type="submit" class="btn btn-primary">Gửi báo cáo</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Report Detail Modal -->
+    <div class="modal fade" id="reportDetailModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Chi tiết báo cáo</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body" id="reportDetailContent">
+                    <!-- Report detail will be loaded here -->
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Đóng</button>
+                    <button type="button" class="btn btn-primary" id="approveReportBtn">Duyệt</button>
+                    <button type="button" class="btn btn-outline-danger" id="rejectReportBtn">Từ chối</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div layout:fragment="scripts">
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+        <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+        <script th:inline="javascript">
+            /*<![CDATA[*/
+            document.addEventListener('DOMContentLoaded', function() {
+                // Initialize date range picker
+                flatpickr("#dateRange", {
+                    mode: "range",
+                    dateFormat: "d/m/Y",
+                    locale: "vi"
+                });
+
+                // Initialize date picker for report date
+                flatpickr(".datepicker", {
+                    dateFormat: "d/m/Y",
+                    locale: "vi"
+                });
+
+                // Handle file dropzone
+                const dropzone = document.getElementById('fileDropzone');
+                const fileInput = document.getElementById('fileInput');
+                const fileList = document.getElementById('fileList');
+
+                dropzone.addEventListener('click', () => fileInput.click());
+                dropzone.addEventListener('dragover', (e) => {
+                    e.preventDefault();
+                    dropzone.classList.add('border-primary');
+                });
+                dropzone.addEventListener('dragleave', () => {
+                    dropzone.classList.remove('border-primary');
+                });
+                dropzone.addEventListener('drop', (e) => {
+                    e.preventDefault();
+                    dropzone.classList.remove('border-primary');
+                    if (e.dataTransfer.files.length) {
+                        fileInput.files = e.dataTransfer.files;
+                        updateFileList();
+                    }
+                });
+                fileInput.addEventListener('change', updateFileList);
+
+                function updateFileList() {
+                    fileList.innerHTML = '';
+                    Array.from(fileInput.files).forEach((file, index) => {
+                        const fileItem = document.createElement('div');
+                        fileItem.className = 'd-flex justify-content-between align-items-center mb-2';
+                        fileItem.innerHTML = `
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-file-earmark-text me-2"></i>
+                                <span class="text-truncate" style="max-width: 200px;" title="${file.name}">
+                                    ${file.name}
+                                </span>
+                                <small class="text-muted ms-2">(${formatFileSize(file.size)})</small>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-danger" data-index="${index}">
+                                <i class="bi bi-x"></i>
+                            </button>
+                        `;
+                        fileList.appendChild(fileItem);
+                    });
+
+                    // Add event listeners to remove buttons
+                    document.querySelectorAll('#fileList button').forEach(button => {
+                        button.addEventListener('click', function() {
+                            const index = this.getAttribute('data-index');
+                            removeFile(index);
+                        });
+                    });
+                }
+
+
+                function formatFileSize(bytes) {
+                    if (bytes === 0) return '0 Bytes';
+                    const k = 1024;
+                    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                    const i = Math.floor(Math.log(bytes) / Math.log(k));
+                    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+                }
+
+                function removeFile(index) {
+                    const dt = new DataTransfer();
+                    const input = fileInput;
+                    const { files } = input;
+                    
+                    for (let i = 0; i < files.length; i++) {
+                        const file = files[i];
+                        if (index !== i) dt.items.add(file);
+                    }
+                    
+                    input.files = dt.files;
+                    updateFileList();
+                }
+
+                // Form submission
+                document.getElementById('createReportForm').addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // Handle form submission
+                    alert('Báo cáo đã được gửi thành công!');
+                    $('#createReportModal').modal('hide');
+                    // Refresh report list
+                });
+
+                // Save as draft
+                document.getElementById('saveDraftBtn').addEventListener('click', function() {
+                    // Handle save as draft
+                    alert('Đã lưu báo cáo vào bản nháp');
+                    $('#createReportModal').modal('hide');
+                });
+            });
+
+            // These functions would be implemented to handle the actual API calls
+            function viewReport(id) {
+                // Load report details via AJAX
+                const reportDetailContent = document.getElementById('reportDetailContent');
+                // Simulated data - in real app, this would come from an API
+                reportDetailContent.innerHTML = `
+                    <h4>Báo cáo tuần 23</h4>
+                    <div class="row mb-3">
+                        <div class="col-md-6">
+                            <p><strong>Người báo cáo:</strong> Nguyễn Văn A</p>
+                            <p><strong>Loại báo cáo:</strong> <span class="badge bg-info">Hàng tuần</span></p>
+                        </div>
+                        <div class="col-md-6">
+                            <p><strong>Ngày báo cáo:</strong> 05/06/2023</p>
+                            <p><strong>Trạng thái:</strong> <span class="badge bg-success">Đã duyệt</span></p>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <h5>Nội dung báo cáo</h5>
+                        <div class="border rounded p-3 bg-light">
+                            <p>Nội dung chi tiết của báo cáo sẽ được hiển thị tại đây. Người báo cáo có thể mô tả chi tiết các công việc đã thực hiện, kết quả đạt được, khó khăn gặp phải và kế hoạch cho thời gian tới.</p>
+                            <p>Báo cáo cũng có thể chứa các thông tin về hiệu suất làm việc, tiến độ dự án và các vấn đề cần sự hỗ trợ từ cấp trên.</p>
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <h5>Tệp đính kèm</h5>
+                        <div>
+                            <a href="#" class="btn btn-sm btn-outline-secondary me-2 mb-2">
+                                <i class="bi bi-file-earmark-pdf me-1"></i> Bao-cao-tuan-23.pdf
+                            </a>
+                            <a href="#" class="btn btn-sm btn-outline-secondary me-2 mb-2">
+                                <i class="bi bi-file-earmark-excel me-1"></i> Du-lieu-thong-ke.xlsx
+                            </a>
+                        </div>
+                    </div>
+                    <div class="comment-section">
+                        <h6>Phản hồi từ quản lý</h6>
+                        <div class="comment mb-3">
+                            <div class="d-flex justify-content-between">
+                                <strong>Trần Văn B (Quản lý)</strong>
+                                <small class="text-muted">06/06/2023 14:30</small>
+                            </div>
+                            <p class="mb-0">Báo cáo rất chi tiết và đầy đủ. Tuy nhiên, cần bổ sung thêm thông tin về các rủi ro tiềm ẩn trong tuần tới.</p>
+                        </div>
+                        <form class="mt-3">
+                            <div class="mb-2">
+                                <label for="comment" class="form-label">Thêm phản hồi</label>
+                                <textarea class="form-control" id="comment" rows="2"></textarea>
+                            </div>
+                            <button type="button" class="btn btn-primary btn-sm">Gửi phản hồi</button>
+                        </form>
+                    </div>
+                `;
+                $('#reportDetailModal').modal('show');
+            }
+
+            function editReport(id) {
+                // Load report data into form for editing
+                $('#createReportModal').modal('show');
+            }
+            /*]]>*/
+        </script>
+    </div>
+</body>
+</html>

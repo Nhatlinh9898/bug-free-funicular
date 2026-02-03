@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{work/base}">
+<head>
+    <title>Đánh giá và Phản hồi Công việc</title>
+    <style>
+        .feedback-card {
+            border-left: 4px solid #6c757d;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .feedback-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+        .feedback-type-positive { border-left-color: #198754; }
+        .feedback-type-constructive { border-left-color: #ffc107; }
+        .feedback-type-critical { border-left-color: #dc3545; }
+        .rating {
+            color: #ffc107;
+            font-size: 1.25rem;
+        }
+        .rating .bi-star-fill {
+            position: relative;
+            display: inline-block;
+        }
+        .rating-input {
+            position: absolute;
+            margin: 0;
+            width: 1px;
+            height: 1px;
+            opacity: 0;
+        }
+        .rating-label {
+            cursor: pointer;
+            padding: 0 2px;
+        }
+        .rating-input:checked ~ .rating-label {
+            color: #dee2e6;
+        }
+        .feedback-response {
+            background-color: #f8f9fa;
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            border-left: 3px solid #0d6efd;
+        }
+    </style>
+</head>
+<body>
+    <div layout:fragment="content">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h1 class="h3 mb-0">Đánh giá và Phản hồi</h1>
+            <div>
+                <button class="btn btn-primary" data-bs-toggle="modal" data-bs-target="#giveFeedbackModal">
+                    <i class="bi bi-plus-lg me-2"></i>Gửi phản hồi
+                </button>
+            </div>
+        </div>
+
+        <!-- Filter Section -->
+        <div class="card mb-4">
+            <div class="card-body">
+                <form id="feedbackFilterForm" class="row g-3">
+                    <div class="col-md-3">
+                        <label for="feedbackType" class="form-label">Loại phản hồi</label>
+                        <select class="form-select" id="feedbackType">
+                            <option value="">Tất cả</option>
+                            <option value="POSITIVE">Tích cực</option>
+                            <option value="CONSTRUCTIVE">Đóng góp</option>
+                            <option value="CRITICAL">Phê bình</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="feedbackStatus" class="form-label">Trạng thái</label>
+                        <select class="form-select" id="feedbackStatus">
+                            <option value="">Tất cả</option>
+                            <option value="OPEN">Đang mở</option>
+                            <option value="IN_PROGRESS">Đang xử lý</option>
+                            <option value="RESOLVED">Đã giải quyết</option>
+                            <option value="CLOSED">Đã đóng</option>
+                        </select>
+                    </div>
+                    <div class="col-md-3">
+                        <label for="feedbackDate" class="form-label">Ngày tạo</label>
+                        <input type="text" class="form-control datepicker" id="feedbackDate" placeholder="Chọn ngày">
+                    </div>
+                    <div class="col-md-3 d-flex align-items-end">
+                        <button type="submit" class="btn btn-primary w-100">
+                            <i class="bi bi-funnel me-2"></i>Lọc
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- Feedback List -->
+        <div class="row" id="feedbackList">
+            <!-- Feedback items will be loaded here -->
+            <div class="col-12">
+                <div class="card feedback-card feedback-type-positive mb-4">
+                    <div class="card-body">
+                        <div class="d-flex justify-content-between align-items-start mb-2">
+                            <div>
+                                <h5 class="card-title mb-1">Hoàn thành xuất sắc dự án</h5>
+                                <p class="card-subtitle text-muted small mb-2">
+                                    <span class="me-3">Nguyễn Văn A</span>
+                                    <span><i class="bi bi-calendar3 me-1"></i> 05/06/2023</span>
+                                </p>
+                            </div>
+                            <div class="dropdown">
+                                <button class="btn btn-sm btn-outline-secondary dropdown-toggle" type="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                    <i class="bi bi-three-dots-vertical"></i>
+                                </button>
+                                <ul class="dropdown-menu">
+                                    <li><a class="dropdown-item" href="#"><i class="bi bi-pencil me-2"></i>Chỉnh sửa</a></li>
+                                    <li><a class="dropdown-item" href="#"><i class="bi bi-trash me-2"></i>Xóa</a></li>
+                                    <li><hr class="dropdown-divider"></li>
+                                    <li><a class="dropdown-item" href="#"><i class="bi bi-flag me-2"></i>Báo cáo</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="mb-2">
+                            <span class="badge bg-success me-2">Tích cực</span>
+                            <span class="badge bg-secondary">Đã giải quyết</span>
+                        </div>
+                        <p class="card-text">Nhân viên đã hoàn thành xuất sắc dự án trước thời hạn, thể hiện tinh thần trách nhiệm cao và kỹ năng làm việc nhóm tốt.</p>
+                        
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="rating">
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star-fill"></i>
+                                <i class="bi bi-star"></i>
+                                <span class="ms-2 text-muted small">4.0/5.0</span>
+                            </div>
+                            <button class="btn btn-sm btn-outline-primary" onclick="viewFeedback('1')">
+                                <i class="bi bi-chat-left-text me-1"></i>Xem chi tiết (2)
+                            </button>
+                        </div>
+                        
+                        <!-- Hidden detailed view -->
+                        <div class="feedback-detail mt-3" style="display: none;">
+                            <div class="feedback-response">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <strong>Trần Văn B (Quản lý)</strong>
+                                    <small class="text-muted">05/06/2023 15:30</small>
+                                </div>
+                                <p class="mb-2">Cảm ơn bạn đã gửi phản hồi. Chúng tôi đánh giá cao sự đóng góp của nhân viên và sẽ xem xét khen thưởng trong đợt tới.</p>
+                                <div class="d-flex">
+                                    <button class="btn btn-sm btn-outline-secondary me-2">
+                                        <i class="bi bi-hand-thumbs-up me-1"></i>Hữu ích (3)
+                                    </button>
+                                    <button class="btn btn-sm btn-outline-secondary">
+                                        <i class="bi bi-chat-left-text me-1"></i>Phản hồi
+                                    </button>
+                                </div>
+                            </div>
+                            
+                            <form class="mt-3">
+                                <div class="mb-2">
+                                    <label for="replyContent" class="form-label">Thêm phản hồi</label>
+                                    <textarea class="form-control" id="replyContent" rows="2" placeholder="Viết phản hồi của bạn..."></textarea>
+                                </div>
+                                <div class="d-flex justify-content-end">
+                                    <button type="button" class="btn btn-primary btn-sm">Gửi phản hồi</button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- More feedback items would be loaded here -->
+            </div>
+        </div>
+
+        <!-- Pagination -->
+        <nav aria-label="Page navigation" class="mt-4">
+            <ul class="pagination justify-content-center">
+                <li class="page-item disabled">
+                    <a class="page-link" href="#" tabindex="-1" aria-disabled="true">Trước</a>
+                </li>
+                <li class="page-item active"><a class="page-link" href="#">1</a></li>
+                <li class="page-item"><a class="page-link" href="#">2</a></li>
+                <li class="page-item"><a class="page-link" href="#">3</a></li>
+                <li class="page-item">
+                    <a class="page-link" href="#">Tiếp</a>
+                </li>
+            </ul>
+        </nav>
+    </div>
+
+    <!-- Give Feedback Modal -->
+    <div class="modal fade" id="giveFeedbackModal" tabindex="-1" aria-hidden="true">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Gửi phản hồi</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <form id="feedbackForm">
+                    <div class="modal-body">
+                        <div class="mb-3">
+                            <label for="feedbackTitle" class="form-label">Tiêu đề <span class="text-danger">*</span></label>
+                            <input type="text" class="form-control" id="feedbackTitle" required>
+                        </div>
+                        
+                        <div class="row mb-3">
+                            <div class="col-md-6">
+                                <label class="form-label">Loại phản hồi <span class="text-danger">*</span></label>
+                                <div class="btn-group w-100" role="group">
+                                    <input type="radio" class="btn-check" name="feedbackType" id="typePositive" value="POSITIVE" autocomplete="off" checked>
+                                    <label class="btn btn-outline-success" for="typePositive">
+                                        <i class="bi bi-hand-thumbs-up me-1"></i> Tích cực
+                                    </label>
+                                    
+                                    <input type="radio" class="btn-check" name="feedbackType" id="typeConstructive" value="CONSTRUCTIVE" autocomplete="off">
+                                    <label class="btn btn-outline-warning" for="typeConstructive">
+                                        <i class="bi bi-lightbulb me-1"></i> Đóng góp
+                                    </label>
+                                    
+                                    <input type="radio" class="btn-check" name="feedbackType" id="typeCritical" value="CRITICAL" autocomplete="off">
+                                    <label class="btn btn-outline-danger" for="typeCritical">
+                                        <i class="bi bi-exclamation-triangle me-1"></i> Phê bình
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <label class="form-label">Đánh giá (tùy chọn)</label>
+                                <div class="rating-input-group">
+                                    <input type="radio" class="rating-input" id="star5" name="rating" value="5">
+                                    <label class="rating-label" for="star5" title="Tuyệt vời">
+                                        <i class="bi bi-star-fill"></i>
+                                    </label>
+                                    
+                                    <input type="radio" class="rating-input" id="star4" name="rating" value="4">
+                                    <label class="rating-label" for="star4" title="Tốt">
+                                        <i class="bi bi-star-fill"></i>
+                                    </label>
+                                    
+                                    <input type="radio" class="rating-input" id="star3" name="rating" value="3" checked>
+                                    <label class="rating-label" for="star3" title="Trung bình">
+                                        <i class="bi bi-star-fill"></i>
+                                    </label>
+                                    
+                                    <input type="radio" class="rating-input" id="star2" name="rating" value="2">
+                                    <label class="rating-label" for="star2" title="Không hài lòng">
+                                        <i class="bi bi-star-fill"></i>
+                                    </label>
+                                    
+                                    <input type="radio" class="rating-input" id="star1" name="rating" value="1">
+                                    <label class="rating-label" for="star1" title="Rất tệ">
+                                        <i class="bi bi-star-fill"></i>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="feedbackRecipient" class="form-label">Người nhận <span class="text-danger">*</span></label>
+                            <select class="form-select" id="feedbackRecipient" required>
+                                <option value="">Chọn người nhận</option>
+                                <option value="user1">Nguyễn Văn A</option>
+                                <option value="user2">Trần Thị B</option>
+                                <option value="team">Toàn bộ nhóm</option>
+                                <option value="manager">Quản lý trực tiếp</option>
+                            </select>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label for="feedbackContent" class="form-label">Nội dung <span class="text-danger">*</span></label>
+                            <textarea class="form-control" id="feedbackContent" rows="5" required></textarea>
+                        </div>
+                        
+                        <div class="mb-3">
+                            <label class="form-label">Đính kèm tệp</label>
+                            <div class="dropzone border rounded p-3 text-center" id="feedbackFileDropzone">
+                                <i class="bi bi-cloud-arrow-up display-4 text-muted"></i>
+                                <p class="mt-2 mb-0">Kéo thả tệp vào đây hoặc nhấn để chọn tệp</p>
+                                <p class="small text-muted mb-0">Hỗ trợ: PDF, DOCX, XLSX, JPG, PNG (tối đa 10MB)</p>
+                                <input type="file" id="feedbackFileInput" class="d-none" multiple>
+                            </div>
+                            <div id="feedbackFileList" class="mt-2">
+                                <!-- File list will be shown here -->
+                            </div>
+                        </div>
+                        
+                        <div class="form-check form-switch mb-3">
+                            <input class="form-check-input" type="checkbox" id="anonymousFeedback" checked>
+                            <label class="form-check-label" for="anonymousFeedback">Gửi ẩn danh</label>
+                        </div>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Hủy</button>
+                        <button type="submit" class="btn btn-primary">Gửi phản hồi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div layout:fragment="scripts">
+        <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+        <script th:inline="javascript">
+            /*<![CDATA[*/
+            document.addEventListener('DOMContentLoaded', function() {
+                // Initialize date picker
+                flatpickr(".datepicker", {
+                    dateFormat: "d/m/Y",
+                    locale: "vi"
+                });
+
+                // Toggle feedback detail view
+                function viewFeedback(id) {
+                    const detailElement = document.querySelector(`#feedback-${id} .feedback-detail`);
+                    if (detailElement) {
+                        detailElement.style.display = detailElement.style.display === 'none' ? 'block' : 'none';
+                    }
+                }
+
+                // Make viewFeedback function available globally
+                window.viewFeedback = viewFeedback;
+
+                // Handle file dropzone for feedback form
+                const dropzone = document.getElementById('feedbackFileDropzone');
+                const fileInput = document.getElementById('feedbackFileInput');
+                const fileList = document.getElementById('feedbackFileList');
+
+                if (dropzone && fileInput) {
+                    dropzone.addEventListener('click', () => fileInput.click());
+                    dropzone.addEventListener('dragover', (e) => {
+                        e.preventDefault();
+                        dropzone.classList.add('border-primary');
+                    });
+                    dropzone.addEventListener('dragleave', () => {
+                        dropzone.classList.remove('border-primary');
+                    });
+                    dropzone.addEventListener('drop', (e) => {
+                        e.preventDefault();
+                        dropzone.classList.remove('border-primary');
+                        if (e.dataTransfer.files.length) {
+                            fileInput.files = e.dataTransfer.files;
+                            updateFeedbackFileList();
+                        }
+                    });
+                    fileInput.addEventListener('change', updateFeedbackFileList);
+                }
+
+                function updateFeedbackFileList() {
+                    if (!fileList) return;
+                    
+                    fileList.innerHTML = '';
+                    Array.from(fileInput.files).forEach((file, index) => {
+                        const fileItem = document.createElement('div');
+                        fileItem.className = 'd-flex justify-content-between align-items-center mb-2';
+                        fileItem.innerHTML = `
+                            <div class="d-flex align-items-center">
+                                <i class="bi bi-file-earmark-text me-2"></i>
+                                <span class="text-truncate" style="max-width: 200px;" title="${file.name}">
+                                    ${file.name}
+                                </span>
+                                <small class="text-muted ms-2">(${formatFileSize(file.size)})</small>
+                            </div>
+                            <button type="button" class="btn btn-sm btn-outline-danger" data-index="${index}">
+                                <i class="bi bi-x"></i>
+                            </button>
+                        `;
+                        fileList.appendChild(fileItem);
+                    });
+
+                    // Add event listeners to remove buttons
+                    document.querySelectorAll('#feedbackFileList button').forEach(button => {
+                        button.addEventListener('click', function() {
+                            const index = this.getAttribute('data-index');
+                            removeFeedbackFile(index);
+                        });
+                    });
+                }
+
+
+                function formatFileSize(bytes) {
+                    if (bytes === 0) return '0 Bytes';
+                    const k = 1024;
+                    const sizes = ['Bytes', 'KB', 'MB', 'GB'];
+                    const i = Math.floor(Math.log(bytes) / Math.log(k));
+                    return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+                }
+
+                function removeFeedbackFile(index) {
+                    const dt = new DataTransfer();
+                    const input = fileInput;
+                    const { files } = input;
+                    
+                    for (let i = 0; i < files.length; i++) {
+                        const file = files[i];
+                        if (index !== i) dt.items.add(file);
+                    }
+                    
+                    input.files = dt.files;
+                    updateFeedbackFileList();
+                }
+
+                // Form submission
+                document.getElementById('feedbackForm')?.addEventListener('submit', function(e) {
+                    e.preventDefault();
+                    // Handle form submission
+                    alert('Phản hồi của bạn đã được gửi thành công!');
+                    $('#giveFeedbackModal').modal('hide');
+                    // Refresh feedback list
+                });
+
+                // Rating stars interaction
+                document.querySelectorAll('.rating-input').forEach(input => {
+                    input.addEventListener('change', function() {
+                        const value = parseInt(this.value);
+                        const container = this.closest('.rating-input-group');
+                        const stars = container.querySelectorAll('.bi-star-fill');
+                        
+                        stars.forEach((star, index) => {
+                            if (index < value) {
+                                star.classList.add('text-warning');
+                            } else {
+                                star.classList.remove('text-warning');
+                                star.classList.add('text-muted');
+                            }
+                        });
+                    });
+                });
+            });
+            /*]]>*/
+        </script>
+    </div>
+</body>
+</html>

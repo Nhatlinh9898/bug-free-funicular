@@ -1,0 +1,63 @@
+package com.ecommerce.dto;
+
+import lombok.Data;
+
+@Data
+public class UserActivityResponse {
+    private Long id;
+    private String userId;
+    private String username;
+    private String action;
+    private String resourceType;
+    private String resourceId;
+    private String details;
+    private String timestamp;
+    private String ipAddress;
+    private String userAgent;
+    private String sessionId;
+    private String status;
+    private String source;
+    private String location;
+    private String deviceType;
+    private String browser;
+    private String os;
+    private String screenResolution;
+    private String language;
+    private String timezone;
+    private String network;
+    private String isp;
+    private String role;
+    private String department;
+    private String project;
+    private String environment;
+    private String application;
+    private String version;
+    private String build;
+    private String duration;
+    private String frequency;
+    private String pattern;
+    private String anomalyScore;
+    private String threatLevel;
+    private String complianceStatus;
+    private String auditTrail;
+    private String correlationId;
+    private String transactionId;
+    private String requestId;
+    private String responseTime;
+    private String cpuUsage;
+    private String memoryUsage;
+    private String diskUsage;
+    private String networkUsage;
+    private String batteryLevel;
+    private String gpsStatus;
+    private String gpsAccuracy;
+    private String gpsSpeed;
+    private String gpsHeading;
+    private String gpsAltitude;
+    private String gpsTimestamp;
+    private String gpsProvider;
+    private String gpsSatellites;
+    private String gpsSignal;
+    private String gpsError;
+    private String gpsPermission;
+}

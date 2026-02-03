@@ -1,0 +1,30 @@
+model:
+  type: gemma
+  path: models/gemma/
+  version: 7B
+  device: gpu
+  
+parameters:
+  max_sequence_length: 2048
+  batch_size: 1
+  temperature: 0.7
+  top_p: 0.9
+  top_k: 50
+  
+tokenizer:
+  path: models/gemma/tokenizer
+  vocab_size: 32000
+  
+optimization:
+  use_quantization: true
+  quantization_bits: 4
+  use_cache: true
+  
+performance:
+  max_batch_size: 8
+  max_concurrent_requests: 4
+  request_timeout: 30000
+  
+logging:
+  level: INFO
+  file: logs/gemma.log

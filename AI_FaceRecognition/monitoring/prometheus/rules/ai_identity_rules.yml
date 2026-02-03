@@ -1,0 +1,117 @@
+groups:
+  - name: ai_identity_rules
+    rules:
+      # Face Recognition Alerts
+      - alert: FaceRecognitionHighErrorRate
+        expr: face_recognition_error_rate > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          service: face_recognition
+        annotations:
+          summary: "High error rate in face recognition"
+          description: "Face recognition error rate is above 10%"
+
+      - alert: FaceRecognitionSlowProcessing
+        expr: face_recognition_processing_time > 2
+        for: 5m
+        labels:
+          severity: warning
+          service: face_recognition
+        annotations:
+          summary: "Slow face recognition processing"
+          description: "Face recognition processing time is above 2 seconds"
+
+      # Voice Recognition Alerts
+      - alert: VoiceRecognitionHighErrorRate
+        expr: voice_recognition_error_rate > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          service: voice_recognition
+        annotations:
+          summary: "High error rate in voice recognition"
+          description: "Voice recognition error rate is above 10%"
+
+      - alert: VoiceRecognitionSlowProcessing
+        expr: voice_recognition_processing_time > 2
+        for: 5m
+        labels:
+          severity: warning
+          service: voice_recognition
+        annotations:
+          summary: "Slow voice recognition processing"
+          description: "Voice recognition processing time is above 2 seconds"
+
+      # Blockchain Alerts
+      - alert: BlockchainTransactionFailure
+        expr: blockchain_transaction_success_rate < 0.9
+        for: 5m
+        labels:
+          severity: warning
+          service: blockchain
+        annotations:
+          summary: "Blockchain transaction failures"
+          description: "Blockchain transaction success rate is below 90%"
+
+      - alert: HighGasUsage
+        expr: blockchain_gas_usage > 1000000
+        for: 5m
+        labels:
+          severity: warning
+          service: blockchain
+        annotations:
+          summary: "High gas usage"
+          description: "Blockchain transactions are using more than 1M gas"
+
+      # API Alerts
+      - alert: APIHighResponseTime
+        expr: api_response_time > 1
+        for: 5m
+        labels:
+          severity: warning
+          service: api
+        annotations:
+          summary: "High API response time"
+          description: "API response time is above 1 second"
+
+      - alert: APIHighErrorRate
+        expr: api_error_rate > 0.1
+        for: 5m
+        labels:
+          severity: warning
+          service: api
+        annotations:
+          summary: "High API error rate"
+          description: "API error rate is above 10%"
+
+      # Resource Alerts
+      - alert: HighCPUUsage
+        expr: process_cpu_seconds_total > 0.8
+        for: 5m
+        labels:
+          severity: warning
+          service: system
+        annotations:
+          summary: "High CPU usage"
+          description: "System CPU usage is above 80%"
+
+      - alert: LowMemory
+        expr: process_resident_memory_bytes < 0.2
+        for: 5m
+        labels:
+          severity: warning
+          service: system
+        annotations:
+          summary: "Low memory"
+          description: "System memory usage is below 20%"
+
+      - alert: LowDiskSpace
+        expr: node_filesystem_avail_bytes < 0.2
+        for: 5m
+        labels:
+          severity: warning
+          service: system
+        annotations:
+          summary: "Low disk space"
+          description: "System disk space is below 20%"

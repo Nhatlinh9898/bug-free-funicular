@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{contracts/base}">
+<head>
+    <title>Hợp Đồng Thông Minh</title>
+    <link href="https://cdn.jsdelivr.net/npm/highlight.js@11.7.0/styles/atom-one-dark.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.7.0/lib/core.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/highlight.js@11.7.0/lib/languages/solidity.min.js"></script>
+    <style>
+        .contract-code {
+            background: #282c34;
+            border-radius: 8px;
+            padding: 1.5rem;
+            margin: 1.5rem 0;
+            position: relative;
+        }
+        .contract-actions {
+            margin: 2rem 0;
+        }
+        .contract-status {
+            padding: 1rem;
+            border-radius: 8px;
+            margin: 1rem 0;
+        }
+        .status-pending {
+            background-color: #fff3cd;
+            color: #856404;
+        }
+        .status-active {
+            background-color: #d4edda;
+            color: #155724;
+        }
+        .status-completed {
+            background-color: #e2e3e5;
+            color: #383d41;
+        }
+        .status-disputed {
+            background-color: #f8d7da;
+            color: #721c24;
+        }
+    </style>
+</head>
+<body>
+    <div layout:fragment="content">
+        <div class="contract-header text-center">
+            <h1 class="contract-title">HỢP ĐỒNG THÔNG MINH</h1>
+            <p class="mb-0">Smart Contract ID: <span class="font-monospace" th:text="${contract.contractAddress}">[Contract Address]</span></p>
+            <p class="text-muted">(Blockchain-based Smart Contract)</p>
+        </div>
+
+        <div class="contract-body">
+            <div class="row mb-4">
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Thông tin Hợp đồng</h5>
+                        </div>
+                        <div class="card-body">
+                            <p><strong>Mã hợp đồng:</strong> <span th:text="${contract.contractId}">[Contract ID]</span></p>
+                            <p><strong>Loại hợp đồng:</strong> <span th:text="${contract.contractType}">[Contract Type]</span></p>
+                            <p><strong>Ngày tạo:</strong> <span th:text="${#temporals.format(contract.creationDate, 'dd/MM/yyyy HH:mm')}">[Creation Date]</span></p>
+                            <p><strong>Ngày bắt đầu:</strong> <span th:text="${#temporals.format(contract.startDate, 'dd/MM/yyyy')}">[Start Date]</span></p>
+                            <p><strong>Ngày kết thúc:</strong> <span th:text="${#temporals.format(contract.endDate, 'dd/MM/yyyy')}">[End Date]</span></p>
+                            <p><strong>Giá trị hợp đồng:</strong> <span th:text="${#numbers.formatDecimal(contract.value, 0, 'COMMA', 0, 'POINT')}">[Value]</span> <span th:text="${contract.currency}">[Currency]</span></p>
+                            <div th:classappend="'status-' + ${contract.status.toLowerCase()}" class="contract-status">
+                                <strong>Trạng thái:</strong> <span th:text="${contract.status}">[Status]</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card h-100">
+                        <div class="card-header">
+                            <h5 class="card-title mb-0">Các bên liên quan</h5>
+                        </div>
+                        <div class="card-body">
+                            <h6>Bên A (Người tạo):</h6>
+                            <p class="mb-2"><strong>Tên:</strong> <span th:text="${contract.partyA.name}">[Party A Name]</span></p>
+                            <p class="mb-2"><strong>Địa chỉ ví:</strong> <span class="font-monospace" th:text="${contract.partyA.walletAddress}">[Wallet Address]</span></p>
+                            <p class="mb-3"><strong>Vai trò:</strong> <span th:text="${contract.partyA.role}">[Role]</span></p>
+                            
+                            <h6>Bên B (Đối tác):</h6>
+                            <p class="mb-2"><strong>Tên:</strong> <span th:text="${contract.partyB.name}">[Party B Name]</span></p>
+                            <p class="mb-2"><strong>Địa chỉ ví:</strong> <span class="font-monospace" th:text="${contract.partyB.walletAddress}">[Wallet Address]</span></p>
+                            <p class="mb-2"><strong>Vai trò:</strong> <span th:text="${contract.partyB.role}">[Role]</span></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Điều khoản và Điều kiện</h5>
+                </div>
+                <div class="card-body">
+                    <div th:if="${contract.terms}" th:utext="${contract.terms}">
+                        <!-- Terms and conditions will be rendered here -->
+                    </div>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header d-flex justify-content-between align-items-center">
+                    <h5 class="card-title mb-0">Mã nguồn Hợp đồng Thông minh</h5>
+                    <button id="copyCodeBtn" class="btn btn-sm btn-outline-secondary">
+                        <i class="bi bi-clipboard"></i> Sao chép
+                    </button>
+                </div>
+                <div class="card-body p-0">
+                    <pre class="m-0"><code class="language-solidity" id="contractCode" th:utext="${contract.sourceCode}">
+// SPDX-License-Identifier: MIT
+pragma solidity ^0.8.0;
+
+contract SmartContract {
+    // Contract code will be displayed here
+}
+                    </code></pre>
+                </div>
+            </div>
+
+            <div class="card mb-4">
+                <div class="card-header">
+                    <h5 class="card-title mb-0">Lịch sử Giao dịch</h5>
+                </div>
+                <div class="card-body p-0">
+                    <div class="table-responsive">
+                        <table class="table table-hover mb-0">
+                            <thead class="table-light">
+                                <tr>
+                                    <th>Thời gian</th>
+                                    <th>Giao dịch</th>
+                                    <th>Từ</th>
+                                    <th>Đến</th>
+                                    <th>Giá trị</th>
+                                    <th>Trạng thái</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <tr th:each="tx : ${transactions}">
+                                    <td th:text="${#temporals.format(tx.timestamp, 'dd/MM/yyyy HH:mm')}">[Timestamp]</td>
+                                    <td class="font-monospace">
+                                        <a th:href="'https://etherscan.io/tx/' + ${tx.txHash}" target="_blank" th:text="${tx.txHash.substring(0, 10)}...">[Tx Hash]</a>
+                                    </td>
+                                    <td class="font-monospace" th:text="${tx.from}">[From]</td>
+                                    <td class="font-monospace" th:text="${tx.to}">[To]</td>
+                                    <td class="text-nowrap" th:text="${tx.value} ETH">[Value]</td>
+                                    <td><span th:class="'badge bg-' + ${tx.status == 'Success' ? 'success' : 'danger'}" th:text="${tx.status}">[Status]</span></td>
+                                </tr>
+                                <tr th:if="${#lists.isEmpty(transactions)}">
+                                    <td colspan="6" class="text-center text-muted">Chưa có giao dịch nào</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+
+            <div class="contract-actions text-center">
+                <button class="btn btn-primary me-2" id="signContractBtn" th:disabled="${contract.status != 'PENDING'}">
+                    <i class="bi bi-pen"></i> Ký hợp đồng
+                </button>
+                <button class="btn btn-success me-2" id="releaseFundsBtn" th:disabled="${contract.status != 'ACTIVE'}">
+                    <i class="bi bi-cash-coin"></i> Giải ngân
+                </button>
+                <button class="btn btn-warning me-2" id="requestChangeBtn" th:disabled="${!['PENDING', 'ACTIVE'].contains(contract.status)}">
+                    <i class="bi bi-pencil-square"></i> Yêu cầu thay đổi
+                </button>
+                <button class="btn btn-danger" id="disputeBtn" th:disabled="${!['ACTIVE', 'COMPLETED'].contains(contract.status)}">
+                    <i class="bi bi-exclamation-triangle"></i> Khiếu nại
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <div layout:fragment="scripts">
+        <script th:inline="javascript">
+            /*<![CDATA[*/
+            document.addEventListener('DOMContentLoaded', function() {
+                // Initialize code highlighting
+                hljs.highlightAll();
+                
+                // Get contract ABI and address from the model
+                const contractABI = /*[[${contract.abi}]]*/ [];
+                const contractAddress = /*[[${contract.contractAddress}]]*/ '';
+                
+                // Copy code button
+                document.getElementById('copyCodeBtn').addEventListener('click', function() {
+                    const code = document.getElementById('contractCode').textContent;
+                    navigator.clipboard.writeText(code).then(() => {
+                        const originalText = this.innerHTML;
+                        this.innerHTML = '<i class="bi bi-check"></i> Đã sao chép';
+                        setTimeout(() => {
+                            this.innerHTML = originalText;
+                        }, 2000);
+                    });
+                });
+                
+                // Connect to Web3 and initialize contract
+                async function initContract() {
+                    if (typeof window.ethereum === 'undefined') {
+                        console.log('MetaMask is not installed');
+                        return;
+                    }
+                    
+                    try {
+                        // Request account access
+                        const accounts = await window.ethereum.request({ method: 'eth_requestAccounts' });
+                        const currentAccount = accounts[0];
+                        console.log('Connected account:', currentAccount);
+                        
+                        // Initialize contract
+                        const web3 = new Web3(window.ethereum);
+                        const contract = new web3.eth.Contract(contractABI, contractAddress);
+                        
+                        // Set up event listeners for contract events
+                        contract.events.ContractSigned({}, (error, event) => {
+                            console.log('Contract signed:', event);
+                            // Update UI
+                        });
+                        
+                        // Set up button click handlers
+                        document.getElementById('signContractBtn').addEventListener('click', async () => {
+                            try {
+                                await contract.methods.signContract().send({ from: currentAccount });
+                                alert('Hợp đồng đã được ký thành công!');
+                            } catch (error) {
+                                console.error('Error signing contract:', error);
+                                alert('Có lỗi xảy ra khi ký hợp đồng: ' + error.message);
+                            }
+                        });
+                        
+                        // Add more event handlers for other buttons...
+                        
+                    } catch (error) {
+                        console.error('Error initializing contract:', error);
+                    }
+                }
+                
+                // Initialize contract if Web3 is available
+                if (typeof window.ethereum !== 'undefined') {
+                    initContract();
+                } else {
+                    console.log('Please install MetaMask to interact with the smart contract');
+                }
+            });
+            /*]]>*/
+        </script>
+    </div>
+</body>
+</html>

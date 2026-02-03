@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Notification Preferences - Blockchain Network</title>
+    
+    <!-- CSS Libraries -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fortawesome/fontawesome-free@6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.7.2/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/flatpickr/dist/flatpickr.min.css">
+    
+    <!-- Custom CSS -->
+    <style>
+        .dashboard-container {
+            padding: 20px;
+        }
+        
+        .preference-card {
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+        
+        .preference-header {
+            background-color: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px 8px 0 0;
+            border-bottom: 2px solid #dee2e6;
+        }
+        
+        .preference-body {
+            padding: 20px;
+        }
+        
+        .preference-group {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #dee2e6;
+            border-radius: 8px;
+        }
+        
+        .preference-group-header {
+            margin-bottom: 10px;
+            color: #495057;
+            font-weight: 600;
+        }
+        
+        .preference-item {
+            margin-bottom: 10px;
+        }
+        
+        .preference-switch {
+            margin-left: 10px;
+        }
+        
+        .time-range-input {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .category-tag {
+            background-color: #e9ecef;
+            padding: 5px 10px;
+            border-radius: 15px;
+            margin: 5px;
+            font-size: 12px;
+            cursor: pointer;
+        }
+        
+        .category-tag.active {
+            background-color: #007bff;
+            color: white;
+        }
+        
+        .save-button {
+            background-color: #28a745;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+        
+        .save-button:hover {
+            background-color: #218838;
+        }
+    </style>
+</head>
+<body>
+    <div class="container dashboard-container">
+        <div class="row mb-4">
+            <div class="col-12">
+                <h1>Notification Preferences</h1>
+                <p class="lead">Manage your notification preferences and settings</p>
+            </div>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="preference-card">
+                    <div class="preference-header">
+                        <h3>Notification Types</h3>
+                    </div>
+                    <div class="preference-body">
+                        <div id="notificationTypes"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="preference-card">
+                    <div class="preference-header">
+                        <h3>Notification Channels</h3>
+                    </div>
+                    <div class="preference-body">
+                        <div id="notificationChannels"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="preference-card">
+                    <div class="preference-header">
+                        <h3>Notification Times</h3>
+                    </div>
+                    <div class="preference-body">
+                        <div id="notificationTimes"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="preference-card">
+                    <div class="preference-header">
+                        <h3>Notification Frequencies</h3>
+                    </div>
+                    <div class="preference-body">
+                        <div id="notificationFrequencies"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="preference-card">
+                    <div class="preference-header">
+                        <h3>Notification Categories</h3>
+                    </div>
+                    <div class="preference-body">
+                        <div id="notificationCategories"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="row mb-4">
+            <div class="col-12">
+                <div class="preference-card">
+                    <div class="preference-body">
+                        <button class="save-button" onclick="savePreferences()">
+                            <i class="bi bi-save"></i> Save Preferences
+                        </button>
+                        <button class="btn btn-danger" onclick="resetPreferences()">
+                            <i class="bi bi-arrow-clockwise"></i> Reset to Defaults
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- JavaScript Libraries -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/axios/dist/axios.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/flatpickr"></script>
+    
+    <!-- Custom JavaScript -->
+    <script>
+        let preferences = {};
+        
+        function initialize() {
+            // Load available options
+            axios.get('/api/v1/notification/preferences')
+                .then(response => {
+                    preferences = response.data;
+                    
+                    // Load user preferences
+                    loadUserPreferences();
+                })
+                .catch(error => {
+                    console.error('Error loading preferences:', error);
+                });
+        }
+        
+        function loadUserPreferences() {
+            axios.get('/api/v1/notification/preferences/user')
+                .then(response => {
+                    const userPrefs = response.data;
+                    
+                    // Update UI
+                    updateNotificationTypes(userPrefs.types);
+                    updateNotificationChannels(userPrefs.channels);
+                    updateNotificationTimes(userPrefs.times);
+                    updateNotificationFrequencies(userPrefs.frequencies);
+                    updateNotificationCategories(userPrefs.categories);
+                })
+                .catch(error => {
+                    console.error('Error loading user preferences:', error);
+                });
+        }
+        
+        function updateNotificationTypes(types) {
+            const container = document.getElementById('notificationTypes');
+            container.innerHTML = '';
+            
+            preferences.types.forEach(type => {
+                const div = document.createElement('div');
+                div.className = 'preference-group';
+                div.innerHTML = `
+                    <div class="preference-group-header">${type}</div>
+                    <div class="preference-item">
+                        <label class="form-label">Enabled</label>
+                        <input type="checkbox" 
+                               class="preference-switch" 
+                               data-type="${type}" 
+                               ${types[type] ? 'checked' : ''}
+                               onchange="toggleType('${type}')">
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+        
+        function updateNotificationChannels(channels) {
+            const container = document.getElementById('notificationChannels');
+            container.innerHTML = '';
+            
+            preferences.channels.forEach(channel => {
+                const div = document.createElement('div');
+                div.className = 'preference-group';
+                div.innerHTML = `
+                    <div class="preference-group-header">${channel}</div>
+                    <div class="preference-item">
+                        <label class="form-label">Enabled</label>
+                        <input type="checkbox" 
+                               class="preference-switch" 
+                               data-channel="${channel}" 
+                               ${channels[channel] ? 'checked' : ''}
+                               onchange="toggleChannel('${channel}')">
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+        
+        function updateNotificationTimes(times) {
+            const container = document.getElementById('notificationTimes');
+            container.innerHTML = '';
+            
+            preferences.types.forEach(type => {
+                const div = document.createElement('div');
+                div.className = 'preference-group';
+                div.innerHTML = `
+                    <div class="preference-group-header">${type}</div>
+                    <div class="preference-item">
+                        <label class="form-label">Time Range</label>
+                        <input type="text" 
+                               class="form-control time-range-input" 
+                               data-type="${type}" 
+                               value="${times[type]}"
+                               onchange="updateTime('${type}', this.value)">
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+        
+        function updateNotificationFrequencies(frequencies) {
+            const container = document.getElementById('notificationFrequencies');
+            container.innerHTML = '';
+            
+            preferences.types.forEach(type => {
+                const div = document.createElement('div');
+                div.className = 'preference-group';
+                div.innerHTML = `
+                    <div class="preference-group-header">${type}</div>
+                    <div class="preference-item">
+                        <label class="form-label">Frequency (seconds)</label>
+                        <input type="number" 
+                               class="form-control" 
+                               data-type="${type}" 
+                               value="${frequencies[type]}"
+                               onchange="updateFrequency('${type}', this.value)">
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+        
+        function updateNotificationCategories(categories) {
+            const container = document.getElementById('notificationCategories');
+            container.innerHTML = '';
+            
+            preferences.types.forEach(type => {
+                const div = document.createElement('div');
+                div.className = 'preference-group';
+                div.innerHTML = `
+                    <div class="preference-group-header">${type}</div>
+                    <div class="preference-item">
+                        <label class="form-label">Categories</label>
+                        <div class="category-container">
+                            ${preferences.categories.map(category => `
+                                <span class="category-tag"
+                                      data-category="${category}"
+                                      onclick="toggleCategory('${type}', '${category}')">
+                                    ${category}
+                                </span>
+                            `).join('')}
+                        </div>
+                    </div>
+                `;
+                container.appendChild(div);
+            });
+        }
+        
+        function toggleType(type) {
+            const checkbox = event.target;
+            preferences.types[type] = checkbox.checked;
+        }
+        
+        function toggleChannel(channel) {
+            const checkbox = event.target;
+            preferences.channels[channel] = checkbox.checked;
+        }
+        
+        function updateTime(type, time) {
+            preferences.times[type] = time;
+        }
+        
+        function updateFrequency(type, frequency) {
+            preferences.frequencies[type] = frequency;
+        }
+        
+        function toggleCategory(type, category) {
+            const tag = event.target;
+            const isSelected = tag.classList.contains('active');
+            
+            if (isSelected) {
+                tag.classList.remove('active');
+                preferences.categories[type].splice(
+                    preferences.categories[type].indexOf(category),
+                    1
+                );
+            } else {
+                tag.classList.add('active');
+                preferences.categories[type].push(category);
+            }
+        }
+        
+        function savePreferences() {
+            axios.post('/api/v1/notification/preferences/user', preferences)
+                .then(response => {
+                    alert('Preferences saved successfully!');
+                })
+                .catch(error => {
+                    console.error('Error saving preferences:', error);
+                    alert('Error saving preferences');
+                });
+        }
+        
+        function resetPreferences() {
+            if (confirm('Are you sure you want to reset preferences to defaults?')) {
+                axios.post('/api/v1/notification/preferences/reset')
+                    .then(response => {
+                        alert('Preferences reset to defaults!');
+                        initialize();
+                    })
+                    .catch(error => {
+                        console.error('Error resetting preferences:', error);
+                        alert('Error resetting preferences');
+                    });
+            }
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', initialize);
+    </script>
+</body>
+</html>

@@ -1,0 +1,69 @@
+version: 1
+formatters:
+  detailed:
+    format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'
+    datefmt: '%Y-%m-%d %H:%M:%S'
+  json:
+    (): structlog.stdlib.ProcessorFormatter
+    processors:
+      - structlog.processors.TimeStamper(fmt="iso")
+      - structlog.processors.JSONRenderer()
+    foreign_pre_chain:
+      - structlog.stdlib.add_log_level
+      - structlog.stdlib.add_logger_name
+      - structlog.processors.StackInfoRenderer()
+      - structlog.processors.format_exc_info
+
+handlers:
+  console:
+    class: logging.StreamHandler
+    formatter: detailed
+    level: DEBUG
+  file:
+    class: logging.handlers.RotatingFileHandler
+    formatter: detailed
+    filename: logs/app.log
+    maxBytes: 10485760  # 10MB
+    backupCount: 5
+    encoding: utf-8
+  error_file:
+    class: logging.handlers.RotatingFileHandler
+    formatter: detailed
+    filename: logs/error.log
+    maxBytes: 10485760  # 10MB
+    backupCount: 5
+    encoding: utf-8
+    level: ERROR
+  json:
+    class: logging.handlers.RotatingFileHandler
+    formatter: json
+    filename: logs/app.json
+    maxBytes: 10485760  # 10MB
+    backupCount: 5
+    encoding: utf-8
+
+loggers:
+  api:
+    level: DEBUG
+    handlers: [console, file, error_file, json]
+    propagate: False
+  ai:
+    level: DEBUG
+    handlers: [console, file, error_file, json]
+    propagate: False
+  blockchain:
+    level: DEBUG
+    handlers: [console, file, error_file, json]
+    propagate: False
+  database:
+    level: DEBUG
+    handlers: [console, file, error_file, json]
+    propagate: False
+  cache:
+    level: DEBUG
+    handlers: [console, file, error_file, json]
+    propagate: False
+
+root:
+  level: INFO
+  handlers: [console, file, error_file, json]

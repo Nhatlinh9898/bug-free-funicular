@@ -1,0 +1,84 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: ai-education
+  labels:
+    app: ai-education
+spec:
+  replicas: 3
+  selector:
+    matchLabels:
+      app: ai-education
+  template:
+    metadata:
+      labels:
+        app: ai-education
+    spec:
+      containers:
+      - name: ai-education
+        image: ai-education:latest
+        ports:
+        - containerPort: 8000
+        env:
+        - name: PYTHONPATH
+          value: "/app"
+        resources:
+          limits:
+            memory: "2Gi"
+            cpu: "1"
+          requests:
+            memory: "1Gi"
+            cpu: "500m"
+        volumeMounts:
+        - name: data-volume
+          mountPath: /app/data
+        - name: models-volume
+          mountPath: /app/models
+      volumes:
+      - name: data-volume
+        persistentVolumeClaim:
+          claimName: ai-education-data
+      - name: models-volume
+        persistentVolumeClaim:
+          claimName: ai-education-models
+
+---
+
+apiVersion: v1
+kind: Service
+metadata:
+  name: ai-education-service
+spec:
+  selector:
+    app: ai-education
+  ports:
+    - protocol: TCP
+      port: 80
+      targetPort: 8000
+  type: LoadBalancer
+
+---
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ai-education-data
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 10Gi
+
+---
+
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata:
+  name: ai-education-models
+spec:
+  accessModes:
+    - ReadWriteMany
+  resources:
+    requests:
+      storage: 50Gi
